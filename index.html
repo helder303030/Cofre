@@ -1,0 +1,4377 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cofre Mágico</title>
+
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Cofre Mágico" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --poupar-bg: #eef2ff;
+      --poupar-fg: #3730a3;
+      --poupar-color: #4f46e5;
+      --sonhos-bg: #fef3c7;
+      --sonhos-fg: #92400e;
+      --sonhos-color: #d97706;
+      --liberdade-bg: #dcfce7;
+      --liberdade-fg: #166534;
+      --liberdade-color: #16a34a;
+      --doacao-bg: #fce7f3;
+      --doacao-fg: #9d174d;
+      --doacao-color: #db2777;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 56px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .live-clock-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 14px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .live-clock-date {
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .live-clock-time {
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .top-greeting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #312e81;
+      border-radius: 14px;
+      padding: 9px 12px 9px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.08);
+    }
+
+    .welcome-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .welcome-placeholder-note {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #4338ca;
+    }
+
+    .btn-achievements {
+      background: #4f46e5;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-achievements:hover {
+      background: #4338ca;
+    }
+
+    .achievements-drawer {
+      display: none;
+      background: #ffffff;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px -10px rgba(79, 70, 229, 0.35);
+    }
+
+    .achievements-drawer.open {
+      display: block;
+    }
+
+    .achievements-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .achievements-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #312e81;
+    }
+
+    .achievements-medals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .achievements-medals-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ach-medal-box {
+      border-radius: 14px;
+      padding: 12px 10px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ach-medal-box.lit-bronze {
+      background: #fff7ed;
+      border-color: #fdba74;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.14);
+    }
+
+    .ach-medal-box.lit-silver {
+      background: #f8fafc;
+      border-color: #94a3b8;
+      box-shadow: 0 4px 12px rgba(100, 116, 139, 0.14);
+    }
+
+    .ach-medal-box.lit-gold {
+      background: #fefce8;
+      border-color: #facc15;
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.18);
+    }
+
+    .ach-medal-name {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .ach-medal-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .ach-medal-eur {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #15803d;
+    }
+
+    .ach-charity-summary {
+      background: #fdf2f8;
+      border: 1.5px solid #f9a8d4;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: #831843;
+    }
+
+    .ach-charity-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .ach-charity-sub {
+      font-size: 0.76rem;
+      color: #9d174d;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .ach-charity-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #9d174d;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px -10px rgba(79, 70, 229, 0.5);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .app-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .app-sub {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .total-box {
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+    }
+
+    .total-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+    }
+
+    .rewards-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .bottom-rewards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .bottom-rewards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .reward-card {
+      border-radius: 18px;
+      padding: 15px 16px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .reward-card-medals {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      color: #78350f;
+    }
+
+    .reward-card-stars {
+      background: #eef2ff;
+      border: 1.5px solid #a5b4fc;
+      color: #312e81;
+    }
+
+    .reward-card-charity {
+      background: #fdf2f8;
+      border: 1.5px solid #f9a8d4;
+      color: #831843;
+    }
+
+    .reward-card-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .medal-rewards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 520px) {
+      .medal-rewards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .medal-coffer-reward {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 11px;
+      color: var(--text);
+    }
+
+    .medal-coffer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #78350f;
+      margin-bottom: 6px;
+    }
+
+    .medal-track-line {
+      position: relative;
+      width: 100%;
+      height: 10px;
+      background: #fef3c7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .medal-track-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f97316, #94a3b8, #eab308);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .medal-markers-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 4px;
+    }
+
+    .medal-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+    }
+
+    .medal-icon-svg {
+      width: 30px;
+      height: 30px;
+      margin-bottom: 3px;
+    }
+
+    .medal-slot-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #475569;
+    }
+
+    .stars-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .star-icon {
+      width: 25px;
+      height: 25px;
+      flex-shrink: 0;
+    }
+
+    .reward-caption {
+      font-size: 0.77rem;
+      color: #334155;
+      line-height: 1.35;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .points-bar-track {
+      width: 100%;
+      height: 10px;
+      background: #fce7f3;
+      border: 1px solid #fbcfe8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 7px 0;
+    }
+
+    .points-bar-fill {
+      height: 100%;
+      background: #db2777;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .points-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pts-adjust {
+      background: #ffffff;
+      color: #9d174d;
+      border: 1px solid #f472b6;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-pts-adjust:hover {
+      background: #fce7f3;
+    }
+
+    .pts-confirm-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #ffffff;
+      border: 1px solid #f472b6;
+      border-radius: 10px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #831843;
+    }
+
+    .pts-confirm-box.open {
+      display: flex;
+    }
+
+    .pts-confirm-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-pts-yes {
+      background: #db2777;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-pts-no {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-bonus {
+      margin-top: 8px;
+      width: 100%;
+      background: #db2777;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-bonus:hover {
+      background: #be185d;
+    }
+
+    .choice-picker-box {
+      margin-top: 8px;
+      padding: 10px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .choice-picker-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .btn-choice-liberdade {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-choice-sonhos {
+      background: #f59e0b;
+      color: #271502;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-choice-cancel {
+      margin-top: 6px;
+      width: 100%;
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .btn-config {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-config:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-parents {
+      background: #fef08a;
+      color: #312e81;
+      border: 1px solid #fde047;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-parents:hover {
+      background: #fde047;
+    }
+
+    .pin-gate {
+      display: none;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      color: var(--text);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .pin-gate.open {
+      display: block;
+    }
+
+    .pin-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .pin-row input {
+      max-width: 180px;
+      padding: 9px 12px;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+    }
+
+    .pin-error {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    .pin-config-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .pin-config-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dedicated-page {
+      display: none;
+    }
+
+    .dedicated-page.open {
+      display: block;
+    }
+
+    .dedicated-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .dedicated-page-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #312e81;
+    }
+
+    .btn-back-main {
+      background: #eef2ff;
+      color: var(--primary);
+      border: 1.5px solid #a5b4fc;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-back-main:hover {
+      background: #e0e7ff;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .coffers-showcase {
+      background: #eef2ff;
+      border: 2px solid #a5b4fc;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px -12px rgba(79, 70, 229, 0.35);
+    }
+
+    .coffers-showcase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .coffers-showcase-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #312e81;
+      letter-spacing: -0.01em;
+    }
+
+    .coffers-showcase-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #4338ca;
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: #eef2ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .type-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .type-btn.active {
+      border-color: var(--primary);
+      background: #eef2ff;
+      color: var(--primary);
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preview-list {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .preview-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .preview-item:last-child {
+      border-bottom: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: #eef2ff;
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-danger-outline {
+      width: 100%;
+      background: #fff;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .backup-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .coffers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .coffers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .coffer-card {
+      background: var(--card);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .coffer-header-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .btn-empty-coffer {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .btn-empty-coffer:hover {
+      background: #fee2e2;
+    }
+
+    .coffer-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .coffer-header-bar .coffer-tag {
+      flex: 1;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 7px 10px;
+      border-radius: 11px;
+    }
+
+    .tag-poupar { background: var(--poupar-bg); color: var(--poupar-fg); }
+    .tag-sonhos { background: var(--sonhos-bg); color: var(--sonhos-fg); }
+    .tag-liberdade { background: var(--liberdade-bg); color: var(--liberdade-fg); }
+    .tag-doacao { background: var(--doacao-bg); color: var(--doacao-fg); }
+
+    .coffer-balance-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .coffer-balance-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .coffer-svg-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .coffer-balance {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .btn-add-coffer {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      color: #15803d;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .btn-add-coffer:hover {
+      background: #dcfce7;
+    }
+
+    .coffer-rule {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .coffer-action-drawer {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .coffer-action-drawer.open {
+      display: block;
+    }
+
+    .coffer-action-drawer.empty-drawer {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .coffer-action-drawer.add-drawer {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+    }
+
+    .coffer-action-drawer input {
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .coffer-drawer-btns {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-drawer-danger {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-drawer-add {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-drawer-cancel {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .coffer-inline-msg {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    .goal-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .btn-mini {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .goal-bar-track {
+      width: 100%;
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .goal-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .goal-missing {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .goal-editor {
+      margin-top: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: none;
+    }
+
+    .goal-editor.open {
+      display: block;
+    }
+
+    .goal-editor input {
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+    }
+
+    .medal-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .coffer-progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0 8px;
+    }
+
+    .coffer-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f97316, #94a3b8, #eab308);
+      transition: width 0.25s ease;
+    }
+
+    .coffer-medals-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .coffer-medal-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .medal-timer {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .spend-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .spend-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pct-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .pct-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .feedback-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback-banner.charity {
+      display: block;
+      background: #fdf2f8;
+      border: 1px solid #f9a8d4;
+      color: #9d174d;
+    }
+
+    .feedback-banner.info {
+      display: block;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+
+    .month-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .month-select {
+      width: auto;
+      min-width: 170px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .month-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .month-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .month-coffer-box {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .month-coffer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .month-coffer-net {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .month-coffer-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chart-box {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .chart-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chart-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .chart-mode-select {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .history-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-toggle-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      min-width: 160px;
+    }
+
+    .history-toggle-btn h2 {
+      margin-bottom: 0;
+    }
+
+    .history-arrow {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .btn-clear-history {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-clear-history:hover {
+      background: #fee2e2;
+    }
+
+    .clear-history-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      color: #7f1d1d;
+    }
+
+    .clear-history-box.open {
+      display: block;
+    }
+
+    .history-body {
+      margin-top: 12px;
+    }
+
+    .history-body.collapsed {
+      display: none;
+    }
+
+    .history-entry {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    .history-entry:last-child {
+      border-bottom: none;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .history-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .history-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .history-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-delta {
+      font-weight: 800;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .btn-undo-item {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      width: 21px;
+      height: 21px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-undo-item:hover {
+      background: #eef2ff;
+      border-color: #a5b4fc;
+      color: var(--primary);
+    }
+
+    .btn-del-item {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .btn-del-item:hover {
+      background: #fee2e2;
+    }
+
+    .undo-confirm-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .undo-confirm-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-confirm-yes {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-confirm-no {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pos { color: #15803d; font-weight: 700; }
+    .neg { color: #b91c1c; font-weight: 700; }
+
+    .celebration-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+    }
+
+    .celebration-overlay.open {
+      display: flex;
+    }
+
+    .confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .celebration-card {
+      position: relative;
+      z-index: 2;
+      background: #ffffff;
+      border: 3px solid #fde047;
+      border-radius: 26px;
+      padding: 26px 22px 22px;
+      max-width: 390px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.35);
+      animation: popInBounce 0.42s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    @keyframes popInBounce {
+      0% { transform: scale(0.55); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .celebration-symbol-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+      animation: gentleFloat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.04); }
+    }
+
+    .celebration-title {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: #312e81;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .celebration-kid-sub {
+      font-family: "Comic Sans MS", "Chalkboard SE", "Bradley Hand", cursive, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #db2777;
+      margin-bottom: 16px;
+    }
+
+    .btn-celebration-close {
+      background: #4f46e5;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 20px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-celebration-close:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="live-clock-bar" aria-live="polite">
+    <span class="live-clock-date" id="liveDateText">--/--/----</span>
+    <span class="live-clock-time" id="liveTimeText">--:--:--</span>
+  </div>
+
+  <div class="top-greeting-row" id="topGreetingRow">
+    <div class="welcome-text" id="welcomeBanner"></div>
+    <button type="button" class="btn-achievements" id="toggleAchievementsBtn" aria-expanded="false">
+      Conquistas
+    </button>
+  </div>
+
+  <div class="achievements-drawer" id="achievementsDrawer" aria-label="Conquistas acumuladas">
+    <div class="achievements-header">
+      <div class="achievements-title">Conquistas acumuladas</div>
+      <button type="button" class="btn-mini" id="closeAchievementsBtn">Fechar</button>
+    </div>
+
+    <div class="achievements-medals-grid" id="achievementsMedalsGrid"></div>
+
+    <div class="ach-charity-summary">
+      <div>
+        <div class="ach-charity-label">Bónus acumulado na Solidariedade</div>
+        <div class="ach-charity-sub" id="charityBonusHistoryCaption">0 bónus recebidos</div>
+      </div>
+      <div class="ach-charity-value" id="charityBonusTotalEur">0,00 €</div>
+    </div>
+  </div>
+
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="app-title">Cofre Mágico</div>
+        <div class="app-sub">Aprender a construir o meu futuro e realizar sonhos</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-parents" id="openParentsAreaBtn">Área dos Pais</button>
+        <button type="button" class="btn-config" id="toggleConfigBtn">Definições</button>
+      </div>
+    </div>
+
+    <div class="total-box">
+      <div>
+        <div class="total-label">Total nos 4 Cofres</div>
+        <div class="total-value" id="totalBalance">0,00 €</div>
+      </div>
+      <div style="text-align: right; font-size: 0.82rem;">
+        Modo ativo:<br />
+        <strong id="activeModeLabel">Mesada</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pedido de palavra-passe para Definições -->
+  <div class="pin-gate" id="settingsPinGate">
+    <div style="font-weight: 800; font-size: 0.96rem;">Código de acesso às Definições</div>
+    <div class="small-note" style="margin-top: 2px;">Introduz a palavra-passe para abrir a página de Definições.</div>
+    <div class="pin-row">
+      <input type="password" id="settingsPinInput" inputmode="numeric" placeholder="Palavra-passe" />
+      <button type="button" class="btn-confirm-yes" id="unlockSettingsBtn">Entrar</button>
+      <button type="button" class="btn-confirm-no" id="cancelSettingsPinBtn">Cancelar</button>
+    </div>
+    <div class="pin-error" id="settingsPinError" style="display: none;">Palavra-passe incorreta.</div>
+  </div>
+
+  <!-- Pedido de palavra-passe para Área dos Pais -->
+  <div class="pin-gate" id="parentsPinGate">
+    <div style="font-weight: 800; font-size: 0.96rem; color: #312e81;">Palavra-passe da Área dos Pais</div>
+    <div class="small-note" style="margin-top: 2px;">Introduz a palavra-passe para entrar na página dedicada aos pais.</div>
+    <div class="pin-row">
+      <input type="password" id="parentsPinInput" inputmode="numeric" placeholder="Palavra-passe" />
+      <button type="button" class="btn-confirm-yes" id="unlockParentsBtn">Entrar</button>
+      <button type="button" class="btn-confirm-no" id="cancelParentsPinBtn">Cancelar</button>
+    </div>
+    <div class="pin-error" id="parentsPinError" style="display: none;">Palavra-passe incorreta.</div>
+  </div>
+
+  <!-- Página isolada: Definições (apenas mensagem de boas-vindas, percentagens e importar/exportar) -->
+  <div class="dedicated-page" id="settingsPage">
+    <div class="dedicated-topbar">
+      <div class="dedicated-page-title">Definições</div>
+      <button type="button" class="btn-back-main" id="backFromSettingsBtn">← Voltar aos cofres</button>
+    </div>
+
+    <div class="card">
+      <div style="margin-bottom: 14px;">
+        <label for="cfgWelcomeMessage">Mensagem de boas-vindas (por baixo da data e por cima do Cofre Mágico)</label>
+        <input type="text" id="cfgWelcomeMessage" maxlength="120" placeholder="Escreve aqui a mensagem (ex: Bem-vindo(a) Iara)" />
+        <button type="button" class="btn-secondary" id="saveWelcomeBtn">Guardar mensagem</button>
+        <div class="small-note" id="welcomeStatus"></div>
+      </div>
+
+      <hr style="border: none; border-top: 1px dashed var(--border); margin: 14px 0;" />
+
+      <div style="font-weight: 700; margin-bottom: 8px;">
+        Percentagens – Mesada (têm de somar 100%)
+      </div>
+      <div class="pct-grid">
+        <div>
+          <label>O Meu Futuro</label>
+          <input type="number" id="mesada_poupar" min="0" max="100" />
+        </div>
+        <div>
+          <label>Sonhos</label>
+          <input type="number" id="mesada_sonhos" min="0" max="100" />
+        </div>
+        <div>
+          <label>Liberdade</label>
+          <input type="number" id="mesada_liberdade" min="0" max="100" />
+        </div>
+        <div>
+          <label>Solidariedade</label>
+          <input type="number" id="mesada_doacao" min="0" max="100" />
+        </div>
+      </div>
+
+      <div style="font-weight: 700; margin: 10px 0 8px;">
+        Percentagens – Presente (têm de somar 100%)
+      </div>
+      <div class="pct-grid">
+        <div>
+          <label>O Meu Futuro</label>
+          <input type="number" id="presente_poupar" min="0" max="100" />
+        </div>
+        <div>
+          <label>Sonhos</label>
+          <input type="number" id="presente_sonhos" min="0" max="100" />
+        </div>
+        <div>
+          <label>Liberdade</label>
+          <input type="number" id="presente_liberdade" min="0" max="100" />
+        </div>
+        <div>
+          <label>Solidariedade</label>
+          <input type="number" id="presente_doacao" min="0" max="100" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-secondary" id="saveRulesBtn">Guardar regras</button>
+      <div class="small-note" id="rulesStatus"></div>
+
+      <hr style="border: none; border-top: 1px dashed var(--border); margin: 14px 0;" />
+
+      <div style="font-weight: 700; margin-bottom: 4px;">
+        Exportar / Importar dados
+      </div>
+      <div class="backup-row">
+        <button type="button" class="btn-secondary" style="margin-top: 0;" id="exportDataBtn">Exportar ficheiro</button>
+        <button type="button" class="btn-secondary" style="margin-top: 0;" id="importDataBtn">Importar ficheiro</button>
+      </div>
+      <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;" />
+    </div>
+  </div>
+
+  <!-- Página isolada: Área dos Pais (palavras-passe centralizadas e gestão parental) -->
+  <div class="dedicated-page" id="parentsPage">
+    <div class="dedicated-topbar">
+      <div class="dedicated-page-title">Área dos Pais</div>
+      <button type="button" class="btn-back-main" id="backFromParentsBtn">← Voltar aos cofres</button>
+    </div>
+
+    <div class="card">
+      <span class="step-badge">Segurança • Palavras-passe</span>
+      <h2>Gestão de todas as palavras-passe</h2>
+      <p class="small-note" style="margin-top: 0; margin-bottom: 12px;">
+        Todas as palavras-passe da aplicação ficam centralizadas aqui.
+      </p>
+
+      <div class="pin-config-grid">
+        <div>
+          <label for="cfgParentsPin">Palavra-passe Área dos Pais</label>
+          <input type="text" id="cfgParentsPin" maxlength="12" placeholder="Ex: 1234" />
+        </div>
+        <div>
+          <label for="cfgSettingsPin">Palavra-passe Definições</label>
+          <input type="text" id="cfgSettingsPin" maxlength="12" placeholder="Ex: 1234" />
+        </div>
+        <div>
+          <label for="cfgClearHistoryPin">Palavra-passe Limpar Histórico</label>
+          <input type="text" id="cfgClearHistoryPin" maxlength="12" placeholder="Ex: 0000" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="savePinsBtn">Guardar palavras-passe</button>
+      <div class="small-note" id="pinsStatus"></div>
+    </div>
+
+    <div class="card">
+      <span class="step-badge">Manutenção dos dados</span>
+      <h2>Ações avançadas dos pais</h2>
+      <p class="small-note" style="margin-top: 0;">
+        Apaga todos os saldos e movimentos, mantendo as regras, percentagens, objetivos e palavras-passe.
+      </p>
+      <button type="button" class="btn-danger-outline" id="resetAllBtn">Repor saldos e movimentos a zero</button>
+    </div>
+  </div>
+
+  <!-- Conteúdo principal da aplicação -->
+  <div id="mainAppContent">
+    <div class="rewards-section" aria-label="Recompensas e progresso">
+      <div class="reward-card reward-card-medals">
+        <div class="reward-card-title">Percurso das Medalhas • Prémios (50% Futuro • 50% Brinquedos à escolha)</div>
+        <div class="medal-rewards-grid" id="medalRewardsSummary"></div>
+        <div id="medalChoiceContainer"></div>
+      </div>
+
+      <div class="bottom-rewards-grid">
+        <div class="reward-card reward-card-stars">
+          <div class="reward-card-title">Estrelas • O Meu Futuro</div>
+          <div class="stars-row" id="futureStarsRow"></div>
+          <div class="reward-caption" id="futureStarsCaption"></div>
+        </div>
+
+        <div class="reward-card reward-card-charity">
+          <div class="reward-card-title">Pontos Solidariedade (1 € = 1 pt)</div>
+          <div class="points-bar-track">
+            <div class="points-bar-fill" id="charityPointsBar" style="width: 0%;"></div>
+          </div>
+          <div class="reward-caption" id="charityPointsCaption"></div>
+          <div class="points-actions">
+            <button type="button" class="btn-pts-adjust" id="removeOnePointBtn">-1 pt</button>
+            <button type="button" class="btn-pts-adjust" id="setPointsBtn">Corrigir pontos</button>
+          </div>
+          <div class="pts-confirm-box" id="minusOneConfirmBox">
+            <span>Baixar 1 ponto?</span>
+            <div class="pts-confirm-btns">
+              <button type="button" class="btn-pts-yes" id="confirmMinusOneBtn">Sim</button>
+              <button type="button" class="btn-pts-no" id="cancelMinusOneBtn">Não</button>
+            </div>
+          </div>
+          <button type="button" class="btn-bonus" id="claimBonusBtn" style="display: none;">
+            Receber bónus de 5,00 € (2,50 € Futuro + 2,50 € Brinquedos)
+          </button>
+          <div id="bonusChoiceContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="step-badge">Passo 1 • Dividir dinheiro recebido</span>
+      <h2>Quanto dinheiro recebeste hoje?</h2>
+
+      <div class="type-grid">
+        <button type="button" class="type-btn active" data-type="mesada">Mesada</button>
+        <button type="button" class="type-btn" data-type="presente">Presente</button>
+      </div>
+
+      <label for="amountInput">Valor em Euros (€)</label>
+      <input type="number" id="amountInput" step="0.01" min="0" placeholder="0,00" />
+
+      <div class="quick-row">
+        <button type="button" class="chip-btn" data-add="5">+5 €</button>
+        <button type="button" class="chip-btn" data-add="10">+10 €</button>
+        <button type="button" class="chip-btn" data-add="20">+20 €</button>
+        <button type="button" class="chip-btn" data-add="50">+50 €</button>
+        <button type="button" class="chip-btn" id="clearAmountBtn">Limpar</button>
+      </div>
+
+      <div class="preview-list" id="distributionPreview"></div>
+
+      <button type="button" class="btn-primary" id="distributeBtn">Colocar nos 4 cofres</button>
+    </div>
+
+    <section class="coffers-showcase" aria-label="Os meus 4 cofres">
+      <div class="coffers-showcase-header">
+        <div class="coffers-showcase-title">Os meus 4 cofres</div>
+        <span class="coffers-showcase-pill">Saldos, objetivos e medalhas</span>
+      </div>
+
+      <div class="coffers-grid">
+        <div class="coffer-card" id="coffer-card-poupar">
+          <div>
+            <div class="coffer-header-bar">
+              <button type="button" class="btn-empty-coffer" data-empty-toggle="poupar" title="Esvaziar cofre">⤬</button>
+              <span class="coffer-tag tag-poupar">O Meu Futuro</span>
+            </div>
+            <div class="coffer-balance-row">
+              <div class="coffer-balance-left">
+                <div class="coffer-svg-badge" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="6" width="18" height="13" rx="3" fill="#4f46e5" />
+                    <circle cx="12" cy="12.5" r="2.6" fill="#fde047" />
+                    <path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5V6" stroke="#4f46e5" stroke-width="2" />
+                  </svg>
+                </div>
+                <div class="coffer-balance" id="bal-poupar">0,00 €</div>
+              </div>
+              <button type="button" class="btn-add-coffer" data-add-toggle="poupar" title="Adicionar fundos">+</button>
+            </div>
+            <div class="coffer-rule" id="rule-poupar">Mesada: 40% • Presente: 50%</div>
+            <div id="coffer-drawer-poupar"></div>
+          </div>
+        </div>
+
+        <div class="coffer-card" id="coffer-card-sonhos">
+          <div>
+            <div class="coffer-header-bar">
+              <button type="button" class="btn-empty-coffer" data-empty-toggle="sonhos" title="Esvaziar cofre">⤬</button>
+              <span class="coffer-tag tag-sonhos">Sonhos (Grande Brinquedo)</span>
+            </div>
+            <div class="coffer-balance-row">
+              <div class="coffer-balance-left">
+                <div class="coffer-svg-badge" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="6" width="18" height="13" rx="3" fill="#d97706" />
+                    <circle cx="12" cy="12.5" r="2.6" fill="#fef3c7" />
+                    <path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5V6" stroke="#d97706" stroke-width="2" />
+                  </svg>
+                </div>
+                <div class="coffer-balance" id="bal-sonhos">0,00 €</div>
+              </div>
+              <button type="button" class="btn-add-coffer" data-add-toggle="sonhos" title="Adicionar fundos">+</button>
+            </div>
+            <div class="coffer-rule" id="rule-sonhos">Mesada: 30% • Presente: 30%</div>
+            <div id="coffer-drawer-sonhos"></div>
+          </div>
+
+          <div class="goal-box" id="goal-box-sonhos"></div>
+          <div class="medal-box" id="medal-box-sonhos"></div>
+        </div>
+
+        <div class="coffer-card" id="coffer-card-liberdade">
+          <div>
+            <div class="coffer-header-bar">
+              <button type="button" class="btn-empty-coffer" data-empty-toggle="liberdade" title="Esvaziar cofre">⤬</button>
+              <span class="coffer-tag tag-liberdade">Liberdade (Pequeno Brinquedo)</span>
+            </div>
+            <div class="coffer-balance-row">
+              <div class="coffer-balance-left">
+                <div class="coffer-svg-badge" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="6" width="18" height="13" rx="3" fill="#16a34a" />
+                    <circle cx="12" cy="12.5" r="2.6" fill="#dcfce7" />
+                    <path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5V6" stroke="#16a34a" stroke-width="2" />
+                  </svg>
+                </div>
+                <div class="coffer-balance" id="bal-liberdade">0,00 €</div>
+              </div>
+              <button type="button" class="btn-add-coffer" data-add-toggle="liberdade" title="Adicionar fundos">+</button>
+            </div>
+            <div class="coffer-rule" id="rule-liberdade">Mesada: 20% • Presente: 10%</div>
+            <div id="coffer-drawer-liberdade"></div>
+          </div>
+
+          <div class="goal-box" id="goal-box-liberdade"></div>
+          <div class="medal-box" id="medal-box-liberdade"></div>
+        </div>
+
+        <div class="coffer-card" id="coffer-card-doacao">
+          <div>
+            <div class="coffer-header-bar">
+              <button type="button" class="btn-empty-coffer" data-empty-toggle="doacao" title="Esvaziar cofre">⤬</button>
+              <span class="coffer-tag tag-doacao">Solidariedade</span>
+            </div>
+            <div class="coffer-balance-row">
+              <div class="coffer-balance-left">
+                <div class="coffer-svg-badge" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="6" width="18" height="13" rx="3" fill="#db2777" />
+                    <circle cx="12" cy="12.5" r="2.6" fill="#fce7f3" />
+                    <path d="M7 6V4.5A1.5 1.5 0 0 1 8.5 3h7A1.5 1.5 0 0 1 17 4.5V6" stroke="#db2777" stroke-width="2" />
+                  </svg>
+                </div>
+                <div class="coffer-balance" id="bal-doacao">0,00 €</div>
+              </div>
+              <button type="button" class="btn-add-coffer" data-add-toggle="doacao" title="Adicionar fundos">+</button>
+            </div>
+            <div class="coffer-rule" id="rule-doacao">Mesada: 10% • Presente: 10%</div>
+            <div id="coffer-drawer-doacao"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="card">
+      <span class="step-badge">Resumo por mês & evolução</span>
+      <div class="month-header">
+        <h2 style="margin-bottom: 0;">Valores por mês em cada cofre</h2>
+        <select id="monthSelect" class="month-select"></select>
+      </div>
+
+      <div class="month-summary-grid" id="monthCofferSummary"></div>
+
+      <div class="chart-box">
+        <div class="chart-title-row">
+          <div class="chart-title">Evolução mensal por cofre</div>
+          <select id="chartMetricSelect" class="chart-mode-select">
+            <option value="net">Saldo líquido do mês (€)</option>
+            <option value="in">Entradas no mês (€)</option>
+            <option value="out">Retiradas no mês (€)</option>
+          </select>
+        </div>
+        <div id="monthlyChartContainer"></div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-dot" style="background: var(--poupar-color);"></span>O Meu Futuro</span>
+          <span class="legend-item"><span class="legend-dot" style="background: var(--sonhos-color);"></span>Sonhos</span>
+          <span class="legend-item"><span class="legend-dot" style="background: var(--liberdade-color);"></span>Liberdade</span>
+          <span class="legend-item"><span class="legend-dot" style="background: var(--doacao-color);"></span>Solidariedade</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="step-badge">Passo 2 • Usar ou retirar dinheiro</span>
+      <h2>Registar compra, objetivo ou solidariedade</h2>
+
+      <div class="spend-row">
+        <div>
+          <label for="spendCoffer">Cofre</label>
+          <select id="spendCoffer">
+            <option value="liberdade">Liberdade (Pequeno Brinquedo)</option>
+            <option value="sonhos">Sonhos (Grande Brinquedo)</option>
+            <option value="doacao">Solidariedade</option>
+            <option value="poupar">O Meu Futuro</option>
+          </select>
+        </div>
+        <div>
+          <label for="spendAmount">Valor a retirar (€)</label>
+          <input type="number" id="spendAmount" step="0.01" min="0" placeholder="0,00" />
+        </div>
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <label for="spendNote">O que foi? (opcional)</label>
+        <input type="text" id="spendNote" placeholder="Ex: Livro, brinquedo, ajuda solidária..." />
+      </div>
+
+      <button type="button" class="btn-secondary" id="spendBtn">Retirar do cofre</button>
+      <div class="small-note" id="spendStatus"></div>
+      <div class="feedback-banner" id="actionFeedback"></div>
+    </div>
+
+    <div class="card">
+      <div class="history-top-bar">
+        <button type="button" class="history-toggle-btn" id="toggleHistoryBtn" aria-expanded="true">
+          <h2>Últimos movimentos</h2>
+          <span class="history-arrow" id="historyArrow">▾</span>
+        </button>
+        <button type="button" class="btn-clear-history" id="openClearHistoryBtn">Limpar histórico</button>
+      </div>
+
+      <div class="clear-history-box" id="clearHistoryBox">
+        <div style="font-weight: 700;">Apagar todo o histórico de movimentos (os saldos das caixas não mudam)</div>
+        <div class="pin-row">
+          <input type="password" id="clearHistoryPinInput" inputmode="numeric" placeholder="Código" />
+          <button type="button" class="btn-drawer-danger" id="confirmClearHistoryBtn">Limpar tudo</button>
+          <button type="button" class="btn-drawer-cancel" id="cancelClearHistoryBtn">Cancelar</button>
+        </div>
+        <div class="pin-error" id="clearHistoryPinError" style="display: none;">Código incorreto.</div>
+      </div>
+
+      <div class="history-body" id="historyBody">
+        <div id="historyList">
+          <div class="small-note">Ainda não existem movimentos registados.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="celebration-overlay" id="celebrationOverlay" role="dialog" aria-modal="true" aria-labelledby="celebrationTitle">
+    <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+    <div class="celebration-card">
+      <div class="celebration-symbol-wrap" id="celebrationSymbol"></div>
+      <div class="celebration-title" id="celebrationTitle">Parabéns!</div>
+      <div class="celebration-kid-sub" id="celebrationKidSub">continua a poupar!</div>
+      <button type="button" class="btn-celebration-close" id="closeCelebrationBtn">Fixe! Continuar</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "os_meus_4_cofres_state_v2";
+    const COFFER_KEYS = ["poupar", "sonhos", "liberdade", "doacao"];
+    const GOAL_COFFERS = ["sonhos", "liberdade"];
+    const STAR_MILESTONES = [25, 50, 75, 100, 150];
+    const POINTS_PER_BONUS = 10;
+    const BONUS_AMOUNT = 5;
+    const DEFAULT_SETTINGS_PIN = "1234";
+    const DEFAULT_PARENTS_PIN = "1234";
+    const DEFAULT_CLEAR_HISTORY_PIN = "0000";
+
+    const MEDAL_CONFIG = {
+      liberdade: {
+        label: "Liberdade",
+        tiers: [
+          { key: "bronze", name: "Bronze", days: 15, reward: 1, fill: "#fb923c", stroke: "#c2410c", inner: "#fed7aa" },
+          { key: "silver", name: "Prata", days: 30, reward: 2, fill: "#cbd5e1", stroke: "#475569", inner: "#f8fafc" },
+          { key: "gold", name: "Ouro", days: 60, reward: 5, fill: "#facc15", stroke: "#a16207", inner: "#fef08a" }
+        ]
+      },
+      sonhos: {
+        label: "Sonhos",
+        tiers: [
+          { key: "bronze", name: "Bronze", days: 30, reward: 1, fill: "#fb923c", stroke: "#c2410c", inner: "#fed7aa" },
+          { key: "silver", name: "Prata", days: 60, reward: 2, fill: "#cbd5e1", stroke: "#475569", inner: "#f8fafc" },
+          { key: "gold", name: "Ouro", days: 120, reward: 5, fill: "#facc15", stroke: "#a16207", inner: "#fef08a" }
+        ]
+      }
+    };
+
+    const COFFER_META = {
+      poupar: {
+        name: "O Meu Futuro",
+        tagClass: "tag-poupar",
+        color: "#4f46e5"
+      },
+      sonhos: {
+        name: "Sonhos (Grande Brinquedo)",
+        tagClass: "tag-sonhos",
+        color: "#d97706"
+      },
+      liberdade: {
+        name: "Liberdade (Pequeno Brinquedo)",
+        tagClass: "tag-liberdade",
+        color: "#16a34a"
+      },
+      doacao: {
+        name: "Solidariedade",
+        tagClass: "tag-doacao",
+        color: "#db2777"
+      }
+    };
+
+    const DEFAULT_STATE = {
+      mode: "mesada",
+      welcomeMessage: "",
+      pins: {
+        parents: DEFAULT_PARENTS_PIN,
+        settings: DEFAULT_SETTINGS_PIN,
+        clearHistory: DEFAULT_CLEAR_HISTORY_PIN
+      },
+      balances: {
+        poupar: 0,
+        sonhos: 0,
+        liberdade: 0,
+        doacao: 0
+      },
+      rules: {
+        mesada: { poupar: 40, sonhos: 30, liberdade: 20, doacao: 10 },
+        presente: { poupar: 50, sonhos: 30, liberdade: 10, doacao: 10 }
+      },
+      goals: {
+        sonhos: { title: "", target: 0 },
+        liberdade: { title: "", target: 0 }
+      },
+      streakStart: {
+        sonhos: null,
+        liberdade: null
+      },
+      claimedMedals: {
+        sonhos: { bronze: false, silver: false, gold: false },
+        liberdade: { bronze: false, silver: false, gold: false }
+      },
+      achievementStats: {
+        bronzeCount: 0,
+        bronzeEur: 0,
+        silverCount: 0,
+        silverEur: 0,
+        goldCount: 0,
+        goldEur: 0,
+        charityBonusCount: 0,
+        charityBonusEur: 0,
+        highestStarsSeen: 0
+      },
+      pendingMedalChoices: [],
+      charityPoints: 0,
+      history: []
+    };
+
+    function normalizePin(val, fallback) {
+      const str = String(val ?? "").trim();
+      return str.length > 0 ? str : fallback;
+    }
+
+    function normalizeStreakStart(isoValue, balance) {
+      if (!isoValue || Number(balance || 0) <= 0) return null;
+      const parsedMs = new Date(isoValue).getTime();
+      if (!Number.isFinite(parsedMs)) return null;
+      return new Date(parsedMs).toISOString();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        const balances = { ...DEFAULT_STATE.balances, ...(parsed.balances || {}) };
+        return {
+          mode: parsed.mode === "presente" ? "presente" : "mesada",
+          welcomeMessage: typeof parsed.welcomeMessage === "string" ? parsed.welcomeMessage : "",
+          pins: {
+            parents: normalizePin(parsed.pins?.parents ?? parsed.pins?.settings, DEFAULT_PARENTS_PIN),
+            settings: normalizePin(parsed.pins?.settings, DEFAULT_SETTINGS_PIN),
+            clearHistory: normalizePin(parsed.pins?.clearHistory, DEFAULT_CLEAR_HISTORY_PIN)
+          },
+          balances,
+          rules: {
+            mesada: { ...DEFAULT_STATE.rules.mesada, ...(parsed.rules?.mesada || {}) },
+            presente: { ...DEFAULT_STATE.rules.presente, ...(parsed.rules?.presente || {}) }
+          },
+          goals: {
+            sonhos: { ...DEFAULT_STATE.goals.sonhos, ...(parsed.goals?.sonhos || {}) },
+            liberdade: { ...DEFAULT_STATE.goals.liberdade, ...(parsed.goals?.liberdade || {}) }
+          },
+          streakStart: {
+            sonhos: normalizeStreakStart(parsed.streakStart?.sonhos, balances.sonhos),
+            liberdade: normalizeStreakStart(parsed.streakStart?.liberdade, balances.liberdade)
+          },
+          claimedMedals: {
+            sonhos: { ...DEFAULT_STATE.claimedMedals.sonhos, ...(parsed.claimedMedals?.sonhos || {}) },
+            liberdade: { ...DEFAULT_STATE.claimedMedals.liberdade, ...(parsed.claimedMedals?.liberdade || {}) }
+          },
+          achievementStats: { ...DEFAULT_STATE.achievementStats, ...(parsed.achievementStats || {}) },
+          pendingMedalChoices: Array.isArray(parsed.pendingMedalChoices) ? parsed.pendingMedalChoices : [],
+          charityPoints: Math.max(0, Number(parsed.charityPoints || 0)),
+          history: Array.isArray(parsed.history) ? parsed.history : []
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    saveState();
+    let selectedMonthKey = "";
+    let pendingUndoIdx = null;
+    let pendingDeleteIdx = null;
+    let bonusChoiceOpen = false;
+    let activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+    let historyCollapsed = false;
+    let activeView = "main"; // "main" | "settings" | "parents"
+    let achievementsOpen = false;
+    const openGoalEditors = { sonhos: false, liberdade: false };
+
+    let confettiAnimId = null;
+    const celebrationQueue = [];
+    let celebrationActive = false;
+
+    function setActiveView(viewName) {
+      activeView = viewName;
+      document.getElementById("settingsPinGate").classList.remove("open");
+      document.getElementById("parentsPinGate").classList.remove("open");
+
+      const mainEl = document.getElementById("mainAppContent");
+      const settingsPage = document.getElementById("settingsPage");
+      const parentsPage = document.getElementById("parentsPage");
+
+      mainEl.style.display = viewName === "main" ? "block" : "none";
+      settingsPage.classList.toggle("open", viewName === "settings");
+      parentsPage.classList.toggle("open", viewName === "parents");
+
+      if (viewName !== "main") {
+        achievementsOpen = false;
+        renderAchievementsDrawer();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("pt-PT", {
+        weekday: "short",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+      const timeStr = now.toLocaleTimeString("pt-PT", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      const dateEl = document.getElementById("liveDateText");
+      const timeEl = document.getElementById("liveTimeText");
+      if (dateEl) dateEl.textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+      if (timeEl) timeEl.textContent = timeStr;
+    }
+
+    function renderWelcomeBanner() {
+      const banner = document.getElementById("welcomeBanner");
+      const msg = String(state.welcomeMessage || "").trim();
+      if (!banner) return;
+      if (msg) {
+        banner.textContent = msg;
+        banner.classList.remove("welcome-placeholder-note");
+      } else {
+        banner.textContent = "Sem mensagem personalizada (podes escrever em Definições)";
+        banner.classList.add("welcome-placeholder-note");
+      }
+    }
+
+    function renderAchievementsDrawer() {
+      const drawer = document.getElementById("achievementsDrawer");
+      const btn = document.getElementById("toggleAchievementsBtn");
+      drawer.classList.toggle("open", achievementsOpen);
+      btn.setAttribute("aria-expanded", String(achievementsOpen));
+
+      const stats = state.achievementStats || DEFAULT_STATE.achievementStats;
+      const cards = [
+        {
+          key: "bronze",
+          title: "Medalha Bronze",
+          count: Number(stats.bronzeCount || 0),
+          eur: Number(stats.bronzeEur || 0),
+          litClass: "lit-bronze",
+          tier: { fill: "#fb923c", stroke: "#c2410c", inner: "#fed7aa" }
+        },
+        {
+          key: "silver",
+          title: "Medalha Prata",
+          count: Number(stats.silverCount || 0),
+          eur: Number(stats.silverEur || 0),
+          litClass: "lit-silver",
+          tier: { fill: "#cbd5e1", stroke: "#475569", inner: "#f8fafc" }
+        },
+        {
+          key: "gold",
+          title: "Medalha Ouro",
+          count: Number(stats.goldCount || 0),
+          eur: Number(stats.goldEur || 0),
+          litClass: "lit-gold",
+          tier: { fill: "#facc15", stroke: "#a16207", inner: "#fef08a" }
+        }
+      ];
+
+      document.getElementById("achievementsMedalsGrid").innerHTML = cards
+        .map((c) => {
+          const isLit = c.count > 0;
+          return `
+            <div class="ach-medal-box ${isLit ? c.litClass : ""}">
+              ${renderMedalSvg(isLit, c.tier)}
+              <div class="ach-medal-name">${c.title}</div>
+              <div class="ach-medal-count">Ganhou ${c.count} ${c.count === 1 ? "vez" : "vezes"}</div>
+              <div class="ach-medal-eur">Total: ${fmtEUR(c.eur)}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const charityBonusCount = Number(stats.charityBonusCount || 0);
+      const charityBonusEur = Number(stats.charityBonusEur || 0);
+      document.getElementById("charityBonusHistoryCaption").textContent =
+        `${charityBonusCount} ${charityBonusCount === 1 ? "bónus recebido" : "bónus recebidos"}`;
+      document.getElementById("charityBonusTotalEur").textContent = fmtEUR(charityBonusEur);
+    }
+
+    function launchConfettiBurst(durationMs = 5000) {
+      const canvas = document.getElementById("confettiCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#ef4444", "#f59e0b", "#eab308", "#22c55e", "#3b82f6", "#ec4899", "#8b5cf6"];
+      const pieces = Array.from({ length: 150 }, (_, i) => {
+        const fromLeft = i % 2 === 0;
+        return {
+          x: fromLeft ? canvas.width * 0.22 : canvas.width * 0.78,
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 14 + (fromLeft ? 3 : -3),
+          vy: -Math.random() * 11 - 4,
+          size: Math.random() * 8 + 5,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          gravity: 0.28 + Math.random() * 0.1,
+          drag: 0.985,
+          rect: Math.random() > 0.35
+        };
+      });
+
+      const startTime = performance.now();
+      let lastTime = startTime;
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const dtFrames = Math.min(2.5, Math.max(0.25, (now - lastTime) / (1000 / 60)));
+        lastTime = now;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const fadeAlpha = elapsed > durationMs - 700
+          ? Math.max(0, (durationMs - elapsed) / 700)
+          : 1;
+
+        pieces.forEach((p) => {
+          p.vx *= Math.pow(p.drag, dtFrames);
+          p.vy = p.vy * Math.pow(p.drag, dtFrames) + p.gravity * dtFrames;
+          p.x += p.vx * dtFrames;
+          p.y += p.vy * dtFrames;
+          p.rot += p.vRot * dtFrames;
+
+          ctx.save();
+          ctx.globalAlpha = fadeAlpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if (p.rect) {
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        if (elapsed < durationMs) {
+          confettiAnimId = requestAnimationFrame(step);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiAnimId = null;
+        }
+      }
+
+      confettiAnimId = requestAnimationFrame(step);
+    }
+
+    function showNextCelebration() {
+      const overlay = document.getElementById("celebrationOverlay");
+      if (!celebrationQueue.length) {
+        celebrationActive = false;
+        overlay.classList.remove("open");
+        if (confettiAnimId) {
+          cancelAnimationFrame(confettiAnimId);
+          confettiAnimId = null;
+        }
+        return;
+      }
+
+      celebrationActive = true;
+      const item = celebrationQueue.shift();
+      const symbolEl = document.getElementById("celebrationSymbol");
+      const titleEl = document.getElementById("celebrationTitle");
+      const subEl = document.getElementById("celebrationKidSub");
+
+      if (item.kind === "stars") {
+        symbolEl.innerHTML = `
+          <svg width="96" height="96" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              d="M16 2.8l3.9 7.9 8.7 1.26-6.3 6.14 1.49 8.67L16 22.7l-7.79 4.1 1.49-8.67-6.3-6.14 8.7-1.26L16 2.8z"
+              fill="#facc15"
+              stroke="#ca8a04"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+          </svg>
+        `;
+        titleEl.textContent = `Parabéns, atingiste ${item.starCount === 1 ? "1 estrela" : `as ${item.starCount} estrelas`}!`;
+      } else {
+        symbolEl.innerHTML = `
+          <svg width="96" height="96" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M10 3h5l1.5 7.5h-4.2L10 3z" fill="#ef4444" stroke="#b91c1c" stroke-width="1" stroke-linejoin="round" />
+            <path d="M17 3h5l-2.3 7.5h-4.2L17 3z" fill="#b91c1c" stroke="#991b1b" stroke-width="1" stroke-linejoin="round" />
+            <circle cx="16" cy="19.5" r="9.4" fill="${item.tier.fill}" stroke="${item.tier.stroke}" stroke-width="1.8" />
+            <circle cx="16" cy="19.5" r="6.8" fill="none" stroke="${item.tier.inner}" stroke-width="1.3" />
+            <path d="M16 14.1l1.62 3.28 3.62.53-2.62 2.55.62 3.6L16 22.4l-3.24 1.76.62-3.6-2.62-2.55 3.62-.53L16 14.1z" fill="#ffffff" />
+          </svg>
+        `;
+        titleEl.textContent = `Parabéns, atingiste a medalha ${item.tier.name}!`;
+      }
+
+      subEl.textContent = "continua a poupar!";
+      overlay.classList.add("open");
+      launchConfettiBurst(5000);
+    }
+
+    function enqueueCelebration(payload) {
+      celebrationQueue.push(payload);
+      if (!celebrationActive) {
+        showNextCelebration();
+      }
+    }
+
+    function checkStarMilestoneCelebration(animateNewOnly = true) {
+      const futureBal = Number(state.balances.poupar || 0);
+      let earnedStars = 0;
+      STAR_MILESTONES.forEach((milestone) => {
+        if (futureBal >= milestone) earnedStars += 1;
+      });
+
+      if (!state.achievementStats) {
+        state.achievementStats = structuredClone(DEFAULT_STATE.achievementStats);
+      }
+
+      const prevHighest = Number(state.achievementStats.highestStarsSeen || 0);
+      if (earnedStars > prevHighest) {
+        state.achievementStats.highestStarsSeen = earnedStars;
+        saveState();
+        if (animateNewOnly) {
+          enqueueCelebration({ kind: "stars", starCount: earnedStars });
+        }
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function fmtEUR(val) {
+      return Number(val || 0).toLocaleString("pt-PT", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + " €";
+    }
+
+    function fmtPts(val) {
+      const n = Math.max(0, Number(val || 0));
+      return Number.isInteger(n) ? String(n) : n.toLocaleString("pt-PT", {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function getCurrentMonthKey(d = new Date()) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      return `${year}-${month}`;
+    }
+
+    function parseMonthKeyFromItem(item) {
+      if (item.monthKey && /^\d{4}-\d{2}$/.test(item.monthKey)) {
+        return item.monthKey;
+      }
+      if (typeof item.date === "string") {
+        const match = item.date.match(/\b(\d{2})\/(\d{2})\/(\d{4})\b/);
+        if (match) {
+          return `${match[3]}-${match[2]}`;
+        }
+      }
+      return getCurrentMonthKey();
+    }
+
+    function formatMonthLabel(monthKey) {
+      const [yearStr, monthStr] = monthKey.split("-");
+      const year = parseInt(yearStr, 10);
+      const monthIndex = parseInt(monthStr, 10) - 1;
+      const dateObj = new Date(year, monthIndex, 1);
+      const rawLabel = dateObj.toLocaleDateString("pt-PT", {
+        month: "long",
+        year: "numeric"
+      });
+      return rawLabel.charAt(0).toUpperCase() + rawLabel.slice(1);
+    }
+
+    function splitAmount(total, pcts) {
+      const cents = Math.round(total * 100);
+      const raw = COFFER_KEYS.map((k) => ({
+        key: k,
+        exact: (cents * pcts[k]) / 100,
+        floor: Math.floor((cents * pcts[k]) / 100)
+      }));
+
+      let remainder = cents - raw.reduce((acc, item) => acc + item.floor, 0);
+      raw
+        .slice()
+        .sort((a, b) => (b.exact - b.floor) - (a.exact - a.floor))
+        .forEach((item) => {
+          if (remainder > 0) {
+            item.floor += 1;
+            remainder -= 1;
+          }
+        });
+
+      const result = {};
+      raw.forEach((item) => {
+        result[item.key] = item.floor / 100;
+      });
+      return result;
+    }
+
+    function splitFutureAndToyChoice(totalAmount, toyCoffer) {
+      const cents = Math.round(Number(totalAmount || 0) * 100);
+      const futureCents = Math.floor(cents / 2);
+      const toyCents = cents - futureCents;
+
+      const futureEur = Number((futureCents / 100).toFixed(2));
+      const toyEur = Number((toyCents / 100).toFixed(2));
+      const targetToy = toyCoffer === "sonhos" ? "sonhos" : "liberdade";
+
+      return {
+        futureEur,
+        toyEur,
+        targetToy,
+        parts: {
+          poupar: futureEur,
+          sonhos: targetToy === "sonhos" ? toyEur : 0,
+          liberdade: targetToy === "liberdade" ? toyEur : 0,
+          doacao: 0
+        }
+      };
+    }
+
+    function toCalendarDayUtcMs(dateObj) {
+      return Date.UTC(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+    }
+
+    function formatShortDay(isoString) {
+      if (!isoString) return "";
+      const d = new Date(isoString);
+      if (!Number.isFinite(d.getTime())) return "";
+      return d.toLocaleDateString("pt-PT", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+    }
+
+    function registerDepositForMedals(cofferKey, addedAmount, nowIso) {
+      if (!GOAL_COFFERS.includes(cofferKey) || Number(addedAmount || 0) <= 0) {
+        return { previousStreakStart: null, previousClaimedMedals: null };
+      }
+      const previousStreakStart = state.streakStart?.[cofferKey] || null;
+      const previousClaimedMedals = {
+        ...(state.claimedMedals?.[cofferKey] || { bronze: false, silver: false, gold: false })
+      };
+
+      if (!previousStreakStart) {
+        state.streakStart[cofferKey] = nowIso;
+      }
+      return { previousStreakStart, previousClaimedMedals };
+    }
+
+    function recordMedalAchievement(tier, nowIso) {
+      if (!state.achievementStats) {
+        state.achievementStats = structuredClone(DEFAULT_STATE.achievementStats);
+      }
+      const rewardEur = Number(tier.reward || 0);
+      if (tier.key === "bronze") {
+        state.achievementStats.bronzeCount = Number(state.achievementStats.bronzeCount || 0) + 1;
+        state.achievementStats.bronzeEur = Number((Number(state.achievementStats.bronzeEur || 0) + rewardEur).toFixed(2));
+      } else if (tier.key === "silver") {
+        state.achievementStats.silverCount = Number(state.achievementStats.silverCount || 0) + 1;
+        state.achievementStats.silverEur = Number((Number(state.achievementStats.silverEur || 0) + rewardEur).toFixed(2));
+      } else if (tier.key === "gold") {
+        state.achievementStats.goldCount = Number(state.achievementStats.goldCount || 0) + 1;
+        state.achievementStats.goldEur = Number((Number(state.achievementStats.goldEur || 0) + rewardEur).toFixed(2));
+      }
+    }
+
+    function evaluateMedalRewards() {
+      let changed = false;
+      const nowObj = new Date();
+      const nowIso = nowObj.toISOString();
+      const nowStr = nowObj.toLocaleString("pt-PT", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      const monthKey = getCurrentMonthKey(nowObj);
+
+      if (!Array.isArray(state.pendingMedalChoices)) {
+        state.pendingMedalChoices = [];
+      }
+
+      GOAL_COFFERS.forEach((key) => {
+        if (!state.streakStart?.[key]) return;
+        const config = MEDAL_CONFIG[key];
+        const days = getDaysWithoutWithdraw(key);
+        const claimed = state.claimedMedals[key] || { bronze: false, silver: false, gold: false };
+
+        for (const tier of config.tiers) {
+          if (days >= tier.days && !claimed[tier.key]) {
+            claimed[tier.key] = true;
+            state.claimedMedals[key] = claimed;
+            recordMedalAchievement(tier, nowIso);
+
+            const half = Number((tier.reward / 2).toFixed(2));
+            const otherHalf = Number((tier.reward - half).toFixed(2));
+
+            state.balances.poupar = Number((state.balances.poupar + half).toFixed(2));
+            state.pendingMedalChoices.push({
+              id: `${key}-${tier.key}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              cofferKey: key,
+              tierName: tier.name,
+              tierDays: tier.days,
+              totalReward: tier.reward,
+              futureEur: half,
+              toyEur: otherHalf,
+              date: nowStr,
+              monthKey
+            });
+            enqueueCelebration({ kind: "medal", tier });
+            changed = true;
+          }
+        }
+
+        if (claimed.gold) {
+          state.streakStart[key] = Number(state.balances[key] || 0) > 0 ? new Date().toISOString() : null;
+          state.claimedMedals[key] = { bronze: false, silver: false, gold: false };
+          selectedMonthKey = monthKey;
+          changed = true;
+        }
+      });
+
+      if (changed) {
+        saveState();
+      }
+      return changed;
+    }
+
+    function resolvePendingMedalChoice(choiceId, toyCoffer) {
+      const idx = state.pendingMedalChoices.findIndex((c) => c.id === choiceId);
+      if (idx === -1) return;
+
+      const pending = state.pendingMedalChoices[idx];
+      const targetToy = toyCoffer === "sonhos" ? "sonhos" : "liberdade";
+      const toyEur = Number(pending.toyEur || 0);
+      const futureEur = Number(pending.futureEur || 0);
+      const nowIso = new Date().toISOString();
+
+      state.balances[targetToy] = Number((state.balances[targetToy] + toyEur).toFixed(2));
+      if (toyEur > 0 && !state.streakStart[targetToy]) {
+        state.streakStart[targetToy] = nowIso;
+      }
+      selectedMonthKey = pending.monthKey || getCurrentMonthKey();
+
+      const toyLabel = targetToy === "sonhos" ? "Sonhos" : "Liberdade";
+      const medalLabel = MEDAL_CONFIG[pending.cofferKey]?.label || pending.cofferKey;
+
+      state.history.unshift({
+        title: `Medalha ${pending.tierName} (${medalLabel}) → +${fmtEUR(futureEur)} Futuro & +${fmtEUR(toyEur)} ${toyLabel}`,
+        date: pending.date || new Date().toLocaleString("pt-PT", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        }),
+        monthKey: selectedMonthKey,
+        delta: Number((futureEur + toyEur).toFixed(2)),
+        parts: {
+          poupar: futureEur,
+          sonhos: targetToy === "sonhos" ? toyEur : 0,
+          liberdade: targetToy === "liberdade" ? toyEur : 0,
+          doacao: 0
+        }
+      });
+
+      state.pendingMedalChoices.splice(idx, 1);
+      saveState();
+      checkStarMilestoneCelebration(true);
+      renderAll();
+      showFeedbackBanner(
+        `Medalha ${pending.tierName}: ${fmtEUR(futureEur)} em O Meu Futuro e ${fmtEUR(toyEur)} em ${toyLabel}!`,
+        "info"
+      );
+    }
+
+    function getDaysWithoutWithdraw(cofferKey) {
+      const startIso = state.streakStart?.[cofferKey];
+      if (!startIso) return 0;
+      const startDate = new Date(startIso);
+      if (!Number.isFinite(startDate.getTime())) return 0;
+
+      const startDayMs = toCalendarDayUtcMs(startDate);
+      const todayDayMs = toCalendarDayUtcMs(new Date());
+      const diffDays = Math.floor((todayDayMs - startDayMs) / (1000 * 60 * 60 * 24));
+      return Math.max(0, diffDays);
+    }
+
+    function getMedalStatus(cofferKey) {
+      const config = MEDAL_CONFIG[cofferKey];
+      const hasActiveStreak = Boolean(state.streakStart?.[cofferKey]);
+      const days = hasActiveStreak ? getDaysWithoutWithdraw(cofferKey) : 0;
+      const claimed = state.claimedMedals[cofferKey] || { bronze: false, silver: false, gold: false };
+      const maxDays = config.tiers[config.tiers.length - 1].days;
+      const fillPct = hasActiveStreak ? Math.min(100, Math.max(0, (days / maxDays) * 100)) : 0;
+
+      const nextTier = config.tiers.find((t) => days < t.days) || config.tiers[config.tiers.length - 1];
+      const daysToNext = Math.max(0, nextTier.days - days);
+      const nextLabel = hasActiveStreak
+        ? (daysToNext > 0
+            ? `Faltam ${daysToNext}d para ${nextTier.name} (${nextTier.days}d • +${fmtEUR(nextTier.reward)})`
+            : "Ciclo concluído")
+        : `Adiciona dinheiro para iniciar (${nextTier.name}: ${nextTier.days}d • +${fmtEUR(nextTier.reward)})`;
+
+      return { days, fillPct, maxDays, nextLabel, daysToNext, nextTier, claimed, hasActiveStreak };
+    }
+
+    function renderMedalSvg(filled, tier) {
+      const ribbonFill = filled ? "#ef4444" : "#cbd5e1";
+      const ribbonDark = filled ? "#b91c1c" : "#94a3b8";
+      const outerFill = filled ? tier.fill : "#f1f5f9";
+      const outerStroke = filled ? tier.stroke : "#94a3b8";
+      const innerFill = filled ? tier.inner : "#ffffff";
+      const starFill = filled ? "#ffffff" : "#cbd5e1";
+
+      return `
+        <svg class="medal-icon-svg" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M10 3h5l1.5 7.5h-4.2L10 3z" fill="${ribbonFill}" stroke="${ribbonDark}" stroke-width="1" stroke-linejoin="round" />
+          <path d="M17 3h5l-2.3 7.5h-4.2L17 3z" fill="${ribbonDark}" stroke="${ribbonDark}" stroke-width="1" stroke-linejoin="round" />
+          <circle cx="16" cy="19.5" r="9.2" fill="${outerFill}" stroke="${outerStroke}" stroke-width="1.8" />
+          <circle cx="16" cy="19.5" r="6.6" fill="none" stroke="${innerFill}" stroke-width="1.2" stroke-dasharray="${filled ? "none" : "2 2"}" />
+          <path d="M16 14.3l1.55 3.14 3.47.5-2.51 2.45.59 3.45L16 22.2l-3.1 1.69.59-3.45-2.51-2.45 3.47-.5L16 14.3z" fill="${starFill}" />
+        </svg>
+      `;
+    }
+
+    function renderMedalRewardsBar() {
+      const container = document.getElementById("medalRewardsSummary");
+      container.innerHTML = GOAL_COFFERS.map((key) => {
+        const config = MEDAL_CONFIG[key];
+        const status = getMedalStatus(key);
+
+        const slotsHtml = config.tiers
+          .map((t) => {
+            const earned = status.days >= t.days || status.claimed[t.key];
+            return `
+              <div class="medal-slot">
+                ${renderMedalSvg(earned, t)}
+                <span class="medal-slot-label">${t.name}</span>
+                <span class="medal-slot-label">${t.days}d (+${t.reward}€)</span>
+              </div>
+            `;
+          })
+          .join("");
+
+        return `
+          <div class="medal-coffer-reward">
+            <div class="medal-coffer-header">
+              <span>${config.label}</span>
+              <span>${status.days} / ${status.maxDays}d</span>
+            </div>
+            <div class="medal-track-line">
+              <div class="medal-track-fill" style="width: ${status.fillPct.toFixed(1)}%;"></div>
+            </div>
+            <div class="medal-markers-row">${slotsHtml}</div>
+            <div class="reward-caption">${status.nextLabel}</div>
+          </div>
+        `;
+      }).join("");
+
+      const choiceContainer = document.getElementById("medalChoiceContainer");
+      const pendingList = Array.isArray(state.pendingMedalChoices) ? state.pendingMedalChoices : [];
+      if (!pendingList.length) {
+        choiceContainer.innerHTML = "";
+        return;
+      }
+
+      const currentPending = pendingList[0];
+      const medalSource = MEDAL_CONFIG[currentPending.cofferKey]?.label || currentPending.cofferKey;
+      choiceContainer.innerHTML = `
+        <div class="choice-picker-box">
+          <div>
+            <strong>Medalha ${escapeHtml(currentPending.tierName)} (${escapeHtml(medalSource)}):</strong>
+            ${fmtEUR(currentPending.futureEur)} já foram para <strong>O Meu Futuro</strong>. Onde queres colocar os restantes <strong>${fmtEUR(currentPending.toyEur)}</strong>?
+            ${pendingList.length > 1 ? ` (${pendingList.length} medalhas por escolher)` : ""}
+          </div>
+          <div class="choice-picker-btns">
+            <button type="button" class="btn-choice-liberdade" data-medal-choice-id="${escapeAttr(currentPending.id)}" data-toy="liberdade">
+              Liberdade (+${fmtEUR(currentPending.toyEur)})
+            </button>
+            <button type="button" class="btn-choice-sonhos" data-medal-choice-id="${escapeAttr(currentPending.id)}" data-toy="sonhos">
+              Sonhos (+${fmtEUR(currentPending.toyEur)})
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTopRewards() {
+      renderMedalRewardsBar();
+
+      const futureBal = Number(state.balances.poupar || 0);
+      let earnedStars = 0;
+      STAR_MILESTONES.forEach((milestone) => {
+        if (futureBal >= milestone) earnedStars += 1;
+      });
+
+      const starsRow = document.getElementById("futureStarsRow");
+      starsRow.innerHTML = STAR_MILESTONES.map((milestone, idx) => {
+        const filled = idx < earnedStars;
+        const fillColor = filled ? "#eab308" : "none";
+        const strokeColor = filled ? "#ca8a04" : "#818cf8";
+        return `
+          <svg class="star-icon" viewBox="0 0 24 24" aria-label="Marco ${milestone}€">
+            <path
+              d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.27l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"
+              fill="${fillColor}"
+              stroke="${strokeColor}"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+          </svg>
+        `;
+      }).join("");
+
+      const nextMilestone = STAR_MILESTONES[earnedStars];
+      const futureCaption = document.getElementById("futureStarsCaption");
+      if (nextMilestone) {
+        const missingForStar = Math.max(0, nextMilestone - futureBal);
+        futureCaption.textContent = `${earnedStars}/5 estrelas • Faltam ${fmtEUR(missingForStar)} para a próxima (${fmtEUR(nextMilestone)})`;
+      } else {
+        futureCaption.textContent = `5/5 estrelas conquistadas! (${fmtEUR(futureBal)} em O Meu Futuro)`;
+      }
+
+      const pts = Math.max(0, Number(state.charityPoints || 0));
+      const availableBonuses = Math.floor(pts / POINTS_PER_BONUS);
+      const progressPts = pts - availableBonuses * POINTS_PER_BONUS;
+      const pctBar = Math.min(100, Math.max(0, (progressPts / POINTS_PER_BONUS) * 100));
+      const missingPts = Math.max(0, Number((POINTS_PER_BONUS - progressPts).toFixed(2)));
+
+      document.getElementById("charityPointsBar").style.width = `${pctBar}%`;
+
+      if (pts <= 0) {
+        document.getElementById("minusOneConfirmBox").classList.remove("open");
+      }
+
+      const charityCaption = document.getElementById("charityPointsCaption");
+      const bonusBtn = document.getElementById("claimBonusBtn");
+      const bonusChoiceEl = document.getElementById("bonusChoiceContainer");
+
+      if (availableBonuses > 0) {
+        charityCaption.textContent = `${fmtPts(pts)} pts acumulados • Tens ${availableBonuses} bónus de ${fmtEUR(BONUS_AMOUNT)} pronto(s)!`;
+        bonusBtn.style.display = "block";
+        bonusBtn.textContent = `Receber bónus de ${fmtEUR(BONUS_AMOUNT)} (2,50 € Futuro + 2,50 € Brinquedos)`;
+
+        const halfBonus = Number((BONUS_AMOUNT / 2).toFixed(2));
+        if (bonusChoiceOpen) {
+          bonusChoiceEl.innerHTML = `
+            <div class="choice-picker-box">
+              <div>
+                <strong>${fmtEUR(halfBonus)}</strong> vão para <strong>O Meu Futuro</strong>. Queres colocar os outros <strong>${fmtEUR(halfBonus)}</strong> em:
+              </div>
+              <div class="choice-picker-btns">
+                <button type="button" class="btn-choice-liberdade" data-bonus-toy="liberdade">Liberdade (+${fmtEUR(halfBonus)})</button>
+                <button type="button" class="btn-choice-sonhos" data-bonus-toy="sonhos">Sonhos (+${fmtEUR(halfBonus)})</button>
+              </div>
+              <button type="button" class="btn-choice-cancel" id="cancelBonusChoiceBtn">Cancelar</button>
+            </div>
+          `;
+        } else {
+          bonusChoiceEl.innerHTML = "";
+        }
+      } else {
+        bonusChoiceOpen = false;
+        bonusChoiceEl.innerHTML = "";
+        charityCaption.textContent = `${fmtPts(progressPts)} / ${POINTS_PER_BONUS} pts • Faltam ${fmtPts(missingPts)} pts para ganhar ${fmtEUR(BONUS_AMOUNT)}`;
+        bonusBtn.style.display = "none";
+      }
+    }
+
+    function renderCofferDrawers() {
+      COFFER_KEYS.forEach((k) => {
+        const drawerEl = document.getElementById(`coffer-drawer-${k}`);
+        const isOpen = activeCofferDrawer.coffer === k && activeCofferDrawer.mode;
+        if (!isOpen) {
+          drawerEl.innerHTML = "";
+          return;
+        }
+
+        const cofferName = COFFER_META[k].name;
+        if (activeCofferDrawer.mode === "empty") {
+          drawerEl.innerHTML = `
+            <div class="coffer-action-drawer empty-drawer open">
+              <div>Tem a certeza que quer esvaziar o cofre? Se aceitar vai perder o valor total! (${fmtEUR(state.balances[k])})</div>
+              <div class="coffer-drawer-btns">
+                <button type="button" class="btn-drawer-danger" data-empty-confirm="${k}">Sim, esvaziar</button>
+                <button type="button" class="btn-drawer-cancel" data-drawer-cancel="${k}">Não</button>
+              </div>
+              ${activeCofferDrawer.msg ? `<div class="coffer-inline-msg">${escapeHtml(activeCofferDrawer.msg)}</div>` : ""}
+            </div>
+          `;
+        } else if (activeCofferDrawer.mode === "add") {
+          drawerEl.innerHTML = `
+            <div class="coffer-action-drawer add-drawer open">
+              <div><strong>Deseja adicionar fundos ao cofre ${escapeHtml(cofferName)}?</strong></div>
+              <input type="number" id="add-coffer-input-${k}" step="0.01" min="0" placeholder="Valor em € (ex: 5,00)" />
+              <div class="coffer-drawer-btns">
+                <button type="button" class="btn-drawer-add" data-add-confirm="${k}">Adicionar</button>
+                <button type="button" class="btn-drawer-cancel" data-drawer-cancel="${k}">Cancelar</button>
+              </div>
+              ${activeCofferDrawer.msg ? `<div class="coffer-inline-msg">${escapeHtml(activeCofferDrawer.msg)}</div>` : ""}
+            </div>
+          `;
+          const inp = document.getElementById(`add-coffer-input-${k}`);
+          if (inp) inp.focus();
+        }
+      });
+    }
+
+    function renderCofferExtras() {
+      renderCofferDrawers();
+
+      GOAL_COFFERS.forEach((key) => {
+        const meta = COFFER_META[key];
+        const config = MEDAL_CONFIG[key];
+        const balance = Number(state.balances[key] || 0);
+        const goal = state.goals[key] || { title: "", target: 0 };
+        const hasTarget = Number(goal.target) > 0;
+        const targetVal = Number(goal.target || 0);
+        const pct = hasTarget ? Math.min(100, Math.max(0, (balance / targetVal) * 100)) : 0;
+        const missing = hasTarget ? Math.max(0, targetVal - balance) : 0;
+
+        const goalBox = document.getElementById(`goal-box-${key}`);
+        goalBox.innerHTML = `
+          <div class="goal-header">
+            <span>🎯 Objetivo: ${goal.title ? escapeHtml(goal.title) : "Sem objetivo definido"}</span>
+            <button type="button" class="btn-mini" data-goal-edit="${key}">Editar</button>
+          </div>
+          ${
+            hasTarget
+              ? `
+                <div class="goal-bar-track">
+                  <div class="goal-bar-fill" style="width: ${pct.toFixed(1)}%; background: ${meta.color};"></div>
+                </div>
+                <div class="goal-missing">
+                  ${
+                    missing <= 0
+                      ? `Objetivo atingido! (${fmtEUR(balance)} / ${fmtEUR(targetVal)})`
+                      : `Faltam ${fmtEUR(missing)} (${Math.round(pct)}% de ${fmtEUR(targetVal)})`
+                  }
+                </div>
+              `
+              : `<div class="small-note" style="margin-top: 2px;">Define o que queres e quanto custa para ver a barra.</div>`
+          }
+          <div class="goal-editor ${openGoalEditors[key] ? "open" : ""}" id="goal-editor-${key}">
+            <label style="font-size: 0.76rem; margin-bottom: 4px;">O que queres (ex: brinquedo ou livro)?</label>
+            <input type="text" id="goal-title-${key}" value="${escapeAttr(goal.title || "")}" placeholder="Ex: Jogo de tabuleiro, livro..." />
+            <label style="font-size: 0.76rem; margin-bottom: 4px;">Valor necessário (€)</label>
+            <input type="number" id="goal-target-${key}" step="0.01" min="0" value="${hasTarget ? targetVal : ""}" placeholder="0,00" />
+            <button type="button" class="btn-secondary" style="margin-top: 4px; padding: 8px; font-size: 0.84rem;" data-goal-save="${key}">
+              Guardar objetivo
+            </button>
+          </div>
+        `;
+
+        const status = getMedalStatus(key);
+        const slotsHtml = config.tiers
+          .map((t) => {
+            const earned = status.days >= t.days || status.claimed[t.key];
+            return `
+              <div class="coffer-medal-slot">
+                ${renderMedalSvg(earned, t)}
+                <span>${t.name} (${t.days}d)</span>
+              </div>
+            `;
+          })
+          .join("");
+
+        const startDayFormatted = formatShortDay(state.streakStart?.[key]);
+        const streakInfoText = status.hasActiveStreak
+          ? `<strong>${status.days} ${status.days === 1 ? "dia" : "dias"}</strong> de dia civil (início em ${startDayFormatted}) • ${status.nextLabel}`
+          : `<strong>0 dias</strong> (conta a partir do dia civil em que entrar dinheiro) • ${status.nextLabel}`;
+
+        const medalBox = document.getElementById(`medal-box-${key}`);
+        medalBox.innerHTML = `
+          <div class="coffer-progress-track">
+            <div class="coffer-progress-fill" style="width: ${status.fillPct.toFixed(1)}%;"></div>
+          </div>
+          <div class="coffer-medals-row">${slotsHtml}</div>
+          <div class="medal-timer">${streakInfoText}</div>
+        `;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replaceAll("'", "&#39;");
+    }
+
+    function buildMonthlyStats() {
+      const statsByMonth = {};
+      const currentKey = getCurrentMonthKey();
+      statsByMonth[currentKey] = createEmptyMonthEntry(currentKey);
+
+      state.history.forEach((item) => {
+        const mKey = parseMonthKeyFromItem(item);
+        if (!statsByMonth[mKey]) {
+          statsByMonth[mKey] = createEmptyMonthEntry(mKey);
+        }
+
+        if (item.parts) {
+          COFFER_KEYS.forEach((k) => {
+            const val = Number(item.parts[k] || 0);
+            statsByMonth[mKey].coffers[k].in = Number((statsByMonth[mKey].coffers[k].in + val).toFixed(2));
+            statsByMonth[mKey].coffers[k].net = Number((statsByMonth[mKey].coffers[k].net + val).toFixed(2));
+          });
+        } else if (item.coffer && COFFER_KEYS.includes(item.coffer)) {
+          const delta = Number(item.delta || 0);
+          if (delta >= 0) {
+            statsByMonth[mKey].coffers[item.coffer].in = Number((statsByMonth[mKey].coffers[item.coffer].in + delta).toFixed(2));
+            statsByMonth[mKey].coffers[item.coffer].net = Number((statsByMonth[mKey].coffers[item.coffer].net + delta).toFixed(2));
+          } else {
+            const absVal = Math.abs(delta);
+            statsByMonth[mKey].coffers[item.coffer].out = Number((statsByMonth[mKey].coffers[item.coffer].out + absVal).toFixed(2));
+            statsByMonth[mKey].coffers[item.coffer].net = Number((statsByMonth[mKey].coffers[item.coffer].net - absVal).toFixed(2));
+          }
+        }
+      });
+
+      const orderedKeys = Object.keys(statsByMonth).sort();
+      return { statsByMonth, orderedKeys };
+    }
+
+    function createEmptyMonthEntry(monthKey) {
+      return {
+        monthKey,
+        coffers: {
+          poupar: { in: 0, out: 0, net: 0 },
+          sonhos: { in: 0, out: 0, net: 0 },
+          liberdade: { in: 0, out: 0, net: 0 },
+          doacao: { in: 0, out: 0, net: 0 }
+        }
+      };
+    }
+
+    function renderMonthlySection() {
+      const { statsByMonth, orderedKeys } = buildMonthlyStats();
+      const selectEl = document.getElementById("monthSelect");
+
+      if (!selectedMonthKey || !statsByMonth[selectedMonthKey]) {
+        selectedMonthKey = orderedKeys[orderedKeys.length - 1] || getCurrentMonthKey();
+      }
+
+      const dropdownKeys = orderedKeys.slice().reverse();
+      selectEl.innerHTML = dropdownKeys
+        .map((mKey) => `<option value="${mKey}" ${mKey === selectedMonthKey ? "selected" : ""}>${formatMonthLabel(mKey)}</option>`)
+        .join("");
+
+      const activeMonth = statsByMonth[selectedMonthKey] || createEmptyMonthEntry(selectedMonthKey);
+      const summaryGrid = document.getElementById("monthCofferSummary");
+
+      summaryGrid.innerHTML = COFFER_KEYS.map((k) => {
+        const meta = COFFER_META[k];
+        const cStats = activeMonth.coffers[k];
+        const netClass = cStats.net > 0 ? "pos" : cStats.net < 0 ? "neg" : "";
+        return `
+          <div class="month-coffer-box">
+            <div class="month-coffer-top">
+              <span class="coffer-tag ${meta.tagClass}" style="margin-bottom: 0;">${meta.name}</span>
+              <span class="month-coffer-net ${netClass}">${cStats.net > 0 ? "+" : ""}${fmtEUR(cStats.net)}</span>
+            </div>
+            <div class="month-coffer-sub">
+              <span>Entrou: <strong>${fmtEUR(cStats.in)}</strong></span>
+              <span>Saiu: <strong>${fmtEUR(cStats.out)}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      renderMonthlyChart(statsByMonth, orderedKeys);
+    }
+
+    function renderMonthlyChart(statsByMonth, orderedKeys) {
+      const container = document.getElementById("monthlyChartContainer");
+      const metric = document.getElementById("chartMetricSelect").value;
+      const monthsToShow = orderedKeys.slice(-6);
+
+      if (!monthsToShow.length) {
+        container.innerHTML = `<div class="small-note">Ainda não existem dados mensais suficientes.</div>`;
+        return;
+      }
+
+      const values = [];
+      monthsToShow.forEach((mKey) => {
+        COFFER_KEYS.forEach((k) => {
+          values.push(statsByMonth[mKey].coffers[k][metric]);
+        });
+      });
+
+      const minVal = Math.min(0, ...values);
+      const maxVal = Math.max(5, ...values);
+      const range = maxVal - minVal || 1;
+
+      const width = 560;
+      const height = 190;
+      const padLeft = 42;
+      const padRight = 14;
+      const padTop = 14;
+      const padBottom = 28;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+
+      const yZero = padTop + ((maxVal - 0) / range) * plotH;
+      const groupW = plotW / monthsToShow.length;
+      const barGroupW = Math.min(groupW * 0.72, 76);
+      const singleBarW = barGroupW / COFFER_KEYS.length;
+
+      let svgBars = "";
+      let svgLabels = "";
+
+      monthsToShow.forEach((mKey, mIdx) => {
+        const groupCenterX = padLeft + groupW * mIdx + groupW / 2;
+        const groupStartX = groupCenterX - barGroupW / 2;
+
+        COFFER_KEYS.forEach((k, cIdx) => {
+          const val = statsByMonth[mKey].coffers[k][metric];
+          const yVal = padTop + ((maxVal - val) / range) * plotH;
+          const barY = Math.min(yVal, yZero);
+          const barH = Math.max(2, Math.abs(yVal - yZero));
+          const x = groupStartX + cIdx * singleBarW;
+
+          svgBars += `<rect x="${x.toFixed(1)}" y="${barY.toFixed(1)}" width="${Math.max(3, singleBarW - 2).toFixed(1)}" height="${barH.toFixed(1)}" rx="3" fill="${COFFER_META[k].color}"><title>${formatMonthLabel(mKey)} • ${COFFER_META[k].name}: ${fmtEUR(val)}</title></rect>`;
+        });
+
+        const shortMonth = formatMonthLabel(mKey).split(" ")[0].slice(0, 3);
+        svgLabels += `<text x="${groupCenterX.toFixed(1)}" y="${(height - 8).toFixed(1)}" text-anchor="middle" font-size="11" fill="#64748b" font-weight="600">${shortMonth}</text>`;
+      });
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" style="width: 100%; height: auto; display: block;">
+          <line x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="${padLeft}" y1="${yZero.toFixed(1)}" x2="${padLeft + plotW}" y2="${yZero.toFixed(1)}" stroke="#94a3b8" stroke-width="1.2" />
+          <text x="${padLeft - 6}" y="${(padTop + 9).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(maxVal)}€</text>
+          <text x="${padLeft - 6}" y="${(yZero + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">0€</text>
+          ${minVal < 0 ? `<text x="${padLeft - 6}" y="${(padTop + plotH).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(minVal)}€</text>` : ""}
+          ${svgBars}
+          ${svgLabels}
+        </svg>
+      `;
+    }
+
+    function renderHistoryCollapse() {
+      const body = document.getElementById("historyBody");
+      const arrow = document.getElementById("historyArrow");
+      const btn = document.getElementById("toggleHistoryBtn");
+      body.classList.toggle("collapsed", historyCollapsed);
+      arrow.textContent = historyCollapsed ? "▸" : "▾";
+      btn.setAttribute("aria-expanded", String(!historyCollapsed));
+    }
+
+    function renderAll() {
+      const total = COFFER_KEYS.reduce((acc, k) => acc + Number(state.balances[k] || 0), 0);
+
+      renderWelcomeBanner();
+      renderAchievementsDrawer();
+      document.getElementById("totalBalance").textContent = fmtEUR(total);
+      document.getElementById("activeModeLabel").textContent =
+        state.mode === "mesada" ? "Mesada" : "Presente";
+
+      document.querySelectorAll(".type-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.type === state.mode);
+      });
+
+      COFFER_KEYS.forEach((k) => {
+        document.getElementById(`bal-${k}`).textContent = fmtEUR(state.balances[k]);
+        document.getElementById(`rule-${k}`).textContent =
+          `Mesada: ${state.rules.mesada[k]}% • Presente: ${state.rules.presente[k]}%`;
+      });
+
+      renderTopRewards();
+      renderCofferExtras();
+      syncConfigInputs();
+      renderPreview();
+      renderMonthlySection();
+      renderHistory();
+      renderHistoryCollapse();
+    }
+
+    function syncConfigInputs() {
+      document.getElementById("cfgWelcomeMessage").value = state.welcomeMessage || "";
+      document.getElementById("cfgParentsPin").value = state.pins?.parents || DEFAULT_PARENTS_PIN;
+      document.getElementById("cfgSettingsPin").value = state.pins?.settings || DEFAULT_SETTINGS_PIN;
+      document.getElementById("cfgClearHistoryPin").value = state.pins?.clearHistory || DEFAULT_CLEAR_HISTORY_PIN;
+      ["mesada", "presente"].forEach((mode) => {
+        COFFER_KEYS.forEach((k) => {
+          document.getElementById(`${mode}_${k}`).value = state.rules[mode][k];
+        });
+      });
+    }
+
+    function renderPreview() {
+      const rawVal = parseFloat(document.getElementById("amountInput").value);
+      const amount = Number.isFinite(rawVal) && rawVal > 0 ? rawVal : 0;
+      const pcts = state.rules[state.mode];
+      const parts = splitAmount(amount, pcts);
+
+      document.getElementById("distributionPreview").innerHTML = `
+        <div class="preview-item"><span>O Meu Futuro (${pcts.poupar}%)</span><strong>${fmtEUR(parts.poupar)}</strong></div>
+        <div class="preview-item"><span>Sonhos (${pcts.sonhos}%)</span><strong>${fmtEUR(parts.sonhos)}</strong></div>
+        <div class="preview-item"><span>Liberdade (${pcts.liberdade}%)</span><strong>${fmtEUR(parts.liberdade)}</strong></div>
+        <div class="preview-item"><span>Solidariedade (${pcts.doacao}%)</span><strong>${fmtEUR(parts.doacao)}</strong></div>
+      `;
+    }
+
+    function renderHistory() {
+      const container = document.getElementById("historyList");
+      if (!state.history.length) {
+        pendingUndoIdx = null;
+        pendingDeleteIdx = null;
+        container.innerHTML = `<div class="small-note">Ainda não existem movimentos registados.</div>`;
+        return;
+      }
+
+      const maxVisible = Math.min(state.history.length, 20);
+      if (pendingUndoIdx !== null && pendingUndoIdx >= maxVisible) {
+        pendingUndoIdx = null;
+      }
+      if (pendingDeleteIdx !== null && pendingDeleteIdx >= maxVisible) {
+        pendingDeleteIdx = null;
+      }
+
+      container.innerHTML = state.history
+        .slice(0, 20)
+        .map((item, idx) => {
+          const isUndoOpen = pendingUndoIdx === idx;
+          const isDeleteOpen = pendingDeleteIdx === idx;
+          const delta = Number(item.delta || 0);
+          const hasDetails = Boolean(item.parts || item.coffer || item.pointsEarned);
+          const cofferName = item.coffer && COFFER_META[item.coffer] ? COFFER_META[item.coffer].name : "respetivo cofre";
+
+          let deletePromptText = `Apagar o movimento "${escapeHtml(item.title)}"?`;
+          let yesLabel = "Sim, devolver ao cofre";
+          let noLabel = "Não, só apagar";
+
+          if (!hasDetails) {
+            yesLabel = "Sim, apagar";
+            noLabel = "Cancelar";
+          } else if (delta < 0) {
+            deletePromptText = `Apagar retirada de ${fmtEUR(Math.abs(delta))} (${escapeHtml(item.title)}) — quer devolver o valor ao cofre ${escapeHtml(cofferName)}?`;
+            yesLabel = "Sim, devolver ao cofre";
+            noLabel = "Não, deixar sair";
+          } else {
+            deletePromptText = `Apagar entrada de ${fmtEUR(delta)} (${escapeHtml(item.title)}) — quer manter o valor no cofre?`;
+            yesLabel = "Sim, manter no cofre";
+            noLabel = "Não, retirar do cofre";
+          }
+
+          return `
+            <div class="history-entry">
+              <div class="history-item">
+                <button type="button" class="btn-undo-item" data-undo-idx="${idx}" title="Voltar atrás neste movimento">↶</button>
+                <div class="history-info">
+                  <div class="item-title">${escapeHtml(item.title)}</div>
+                  <div class="history-meta">${escapeHtml(item.date)}</div>
+                </div>
+                <div class="history-right">
+                  <div class="item-delta ${item.delta >= 0 ? "pos" : "neg"}">
+                    ${item.delta >= 0 ? "+" : ""}${fmtEUR(item.delta)}
+                  </div>
+                  <button type="button" class="btn-del-item" data-idx="${idx}" title="Apagar este movimento">✕</button>
+                </div>
+              </div>
+              ${
+                isUndoOpen
+                  ? `
+                    <div class="undo-confirm-box">
+                      <span>Voltar atrás e deixar como estava antes?</span>
+                      <div class="undo-confirm-btns">
+                        <button type="button" class="btn-confirm-yes" data-undo-confirm="${idx}">Sim, voltar atrás</button>
+                        <button type="button" class="btn-confirm-no" data-undo-cancel="${idx}">Não</button>
+                      </div>
+                    </div>
+                  `
+                  : ""
+              }
+              ${
+                isDeleteOpen
+                  ? `
+                    <div class="undo-confirm-box">
+                      <span>${deletePromptText}</span>
+                      <div class="undo-confirm-btns">
+                        <button type="button" class="btn-confirm-yes" data-del-choice="yes" data-idx="${idx}">${yesLabel}</button>
+                        <button type="button" class="btn-confirm-no" data-del-choice="no" data-idx="${idx}">${noLabel}</button>
+                        <button type="button" class="btn-confirm-no" data-del-choice="cancel" data-idx="${idx}">Cancelar</button>
+                      </div>
+                    </div>
+                  `
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function executeDeleteHistoryItem(idx, option) {
+      const item = state.history[idx];
+      if (!item) return;
+
+      const delta = Number(item.delta || 0);
+      const hasDetails = Boolean(item.parts || item.coffer || item.pointsEarned);
+
+      if (hasDetails) {
+        if (delta < 0) {
+          if (option === "yes" && item.coffer && COFFER_KEYS.includes(item.coffer)) {
+            state.balances[item.coffer] = Number(
+              (Number(state.balances[item.coffer] || 0) + Math.abs(delta)).toFixed(2)
+            );
+            if (item.coffer === "doacao" && item.pointsEarned) {
+              state.charityPoints = Math.max(0, Number((state.charityPoints - item.pointsEarned).toFixed(2)));
+            }
+            if (GOAL_COFFERS.includes(item.coffer) && item.previousStreakStart) {
+              state.streakStart[item.coffer] = item.previousStreakStart;
+              if (item.previousClaimedMedals) {
+                state.claimedMedals[item.coffer] = { ...item.previousClaimedMedals };
+              }
+            }
+          }
+        } else {
+          if (option === "no") {
+            if (item.parts) {
+              COFFER_KEYS.forEach((k) => {
+                state.balances[k] = Math.max(0, Number((state.balances[k] - (item.parts[k] || 0)).toFixed(2)));
+              });
+            } else if (item.coffer && COFFER_KEYS.includes(item.coffer) && delta > 0) {
+              state.balances[item.coffer] = Math.max(0, Number((state.balances[item.coffer] - delta).toFixed(2)));
+            }
+          }
+        }
+      }
+
+      pendingUndoIdx = null;
+      pendingDeleteIdx = null;
+      state.history.splice(idx, 1);
+      saveState();
+      renderAll();
+
+      if (delta < 0 && option === "yes") {
+        showFeedbackBanner("Movimento apagado e valor devolvido ao cofre.", "info");
+      } else if (delta < 0 && option === "no") {
+        showFeedbackBanner("Movimento apagado sem devolver o valor ao cofre.", "info");
+      }
+    }
+
+    function undoHistoryItem(idx) {
+      const item = state.history[idx];
+      if (!item) return;
+
+      const delta = Number(item.delta || 0);
+
+      if (item.parts) {
+        COFFER_KEYS.forEach((k) => {
+          state.balances[k] = Math.max(0, Number((state.balances[k] - (item.parts[k] || 0)).toFixed(2)));
+        });
+      } else if (item.coffer && COFFER_KEYS.includes(item.coffer)) {
+        if (delta < 0) {
+          state.balances[item.coffer] = Number((state.balances[item.coffer] + Math.abs(delta)).toFixed(2));
+          if (item.coffer === "doacao" && item.pointsEarned) {
+            state.charityPoints = Math.max(0, Number((state.charityPoints - item.pointsEarned).toFixed(2)));
+          }
+          if (GOAL_COFFERS.includes(item.coffer) && item.previousStreakStart) {
+            state.streakStart[item.coffer] = item.previousStreakStart;
+            if (item.previousClaimedMedals) {
+              state.claimedMedals[item.coffer] = { ...item.previousClaimedMedals };
+            }
+          }
+        } else if (delta > 0) {
+          state.balances[item.coffer] = Math.max(0, Number((state.balances[item.coffer] - delta).toFixed(2)));
+        }
+      }
+
+      state.history.splice(idx, 1);
+      pendingUndoIdx = null;
+      pendingDeleteIdx = null;
+      saveState();
+      renderAll();
+      showFeedbackBanner("Movimento anulado — tudo voltou ao estado anterior.", "info");
+    }
+
+    function showFeedbackBanner(message, type = "info") {
+      const el = document.getElementById("actionFeedback");
+      el.textContent = message;
+      el.className = `feedback-banner ${type}`;
+    }
+
+    document.getElementById("toggleAchievementsBtn").addEventListener("click", () => {
+      achievementsOpen = !achievementsOpen;
+      renderAchievementsDrawer();
+    });
+
+    document.getElementById("closeAchievementsBtn").addEventListener("click", () => {
+      achievementsOpen = false;
+      renderAchievementsDrawer();
+    });
+
+    document.getElementById("closeCelebrationBtn").addEventListener("click", () => {
+      showNextCelebration();
+    });
+
+    document.getElementById("celebrationOverlay").addEventListener("click", (e) => {
+      if (e.target.id === "celebrationOverlay") {
+        showNextCelebration();
+      }
+    });
+
+    // Definições: abre PIN ou regressa à vista principal se já estiver na página de Definições
+    document.getElementById("toggleConfigBtn").addEventListener("click", () => {
+      if (activeView === "settings") {
+        setActiveView("main");
+        return;
+      }
+      document.getElementById("parentsPinGate").classList.remove("open");
+      const gate = document.getElementById("settingsPinGate");
+      const willOpen = !gate.classList.contains("open");
+      gate.classList.toggle("open", willOpen);
+      document.getElementById("settingsPinError").style.display = "none";
+      const inp = document.getElementById("settingsPinInput");
+      inp.value = "";
+      if (willOpen) inp.focus();
+    });
+
+    document.getElementById("unlockSettingsBtn").addEventListener("click", () => {
+      const entered = document.getElementById("settingsPinInput").value.trim();
+      const expected = state.pins?.settings || DEFAULT_SETTINGS_PIN;
+      if (entered === expected) {
+        document.getElementById("settingsPinError").style.display = "none";
+        syncConfigInputs();
+        setActiveView("settings");
+      } else {
+        document.getElementById("settingsPinError").style.display = "block";
+      }
+    });
+
+    document.getElementById("cancelSettingsPinBtn").addEventListener("click", () => {
+      document.getElementById("settingsPinGate").classList.remove("open");
+      document.getElementById("settingsPinError").style.display = "none";
+    });
+
+    document.getElementById("backFromSettingsBtn").addEventListener("click", () => {
+      setActiveView("main");
+    });
+
+    // Área dos Pais: abre PIN ou regressa à vista principal se já estiver na Área dos Pais
+    document.getElementById("openParentsAreaBtn").addEventListener("click", () => {
+      if (activeView === "parents") {
+        setActiveView("main");
+        return;
+      }
+      document.getElementById("settingsPinGate").classList.remove("open");
+      const gate = document.getElementById("parentsPinGate");
+      const willOpen = !gate.classList.contains("open");
+      gate.classList.toggle("open", willOpen);
+      document.getElementById("parentsPinError").style.display = "none";
+      const inp = document.getElementById("parentsPinInput");
+      inp.value = "";
+      if (willOpen) inp.focus();
+    });
+
+    document.getElementById("unlockParentsBtn").addEventListener("click", () => {
+      const entered = document.getElementById("parentsPinInput").value.trim();
+      const expected = state.pins?.parents || DEFAULT_PARENTS_PIN;
+      if (entered === expected) {
+        document.getElementById("parentsPinError").style.display = "none";
+        syncConfigInputs();
+        setActiveView("parents");
+      } else {
+        document.getElementById("parentsPinError").style.display = "block";
+      }
+    });
+
+    document.getElementById("cancelParentsPinBtn").addEventListener("click", () => {
+      document.getElementById("parentsPinGate").classList.remove("open");
+      document.getElementById("parentsPinError").style.display = "none";
+    });
+
+    document.getElementById("backFromParentsBtn").addEventListener("click", () => {
+      setActiveView("main");
+    });
+
+    document.getElementById("saveWelcomeBtn").addEventListener("click", () => {
+      const text = document.getElementById("cfgWelcomeMessage").value;
+      state.welcomeMessage = text.trim();
+      saveState();
+      renderWelcomeBanner();
+      document.getElementById("welcomeStatus").textContent = state.welcomeMessage
+        ? "Mensagem de boas-vindas guardada!"
+        : "Mensagem limpa.";
+    });
+
+    document.getElementById("savePinsBtn").addEventListener("click", () => {
+      const nextParentsPin = document.getElementById("cfgParentsPin").value.trim();
+      const nextSettingsPin = document.getElementById("cfgSettingsPin").value.trim();
+      const nextClearPin = document.getElementById("cfgClearHistoryPin").value.trim();
+      const statusEl = document.getElementById("pinsStatus");
+
+      if (!nextParentsPin || !nextSettingsPin || !nextClearPin) {
+        statusEl.textContent = "Todas as palavras-passe têm de ter pelo menos 1 carácter.";
+        return;
+      }
+
+      state.pins = {
+        parents: nextParentsPin,
+        settings: nextSettingsPin,
+        clearHistory: nextClearPin
+      };
+      saveState();
+      statusEl.textContent = "Palavras-passe guardadas com sucesso!";
+    });
+
+    document.getElementById("openClearHistoryBtn").addEventListener("click", () => {
+      const box = document.getElementById("clearHistoryBox");
+      document.getElementById("clearHistoryPinError").style.display = "none";
+      const inp = document.getElementById("clearHistoryPinInput");
+      inp.value = "";
+      box.classList.toggle("open");
+      if (box.classList.contains("open")) inp.focus();
+    });
+
+    document.getElementById("cancelClearHistoryBtn").addEventListener("click", () => {
+      document.getElementById("clearHistoryBox").classList.remove("open");
+      document.getElementById("clearHistoryPinError").style.display = "none";
+    });
+
+    document.getElementById("confirmClearHistoryBtn").addEventListener("click", () => {
+      const entered = document.getElementById("clearHistoryPinInput").value.trim();
+      const expected = state.pins?.clearHistory || DEFAULT_CLEAR_HISTORY_PIN;
+      const errEl = document.getElementById("clearHistoryPinError");
+
+      if (entered !== expected) {
+        errEl.style.display = "block";
+        return;
+      }
+
+      errEl.style.display = "none";
+      state.history = [];
+      pendingUndoIdx = null;
+      pendingDeleteIdx = null;
+      document.getElementById("clearHistoryBox").classList.remove("open");
+      saveState();
+      renderMonthlySection();
+      renderHistory();
+      showFeedbackBanner("Histórico de movimentos limpo. Os saldos dos cofres mantiveram-se iguais.", "info");
+    });
+
+    document.getElementById("toggleHistoryBtn").addEventListener("click", () => {
+      historyCollapsed = !historyCollapsed;
+      renderHistoryCollapse();
+    });
+
+    document.getElementById("removeOnePointBtn").addEventListener("click", () => {
+      const current = Number(state.charityPoints || 0);
+      if (current <= 0) return;
+      document.getElementById("minusOneConfirmBox").classList.toggle("open");
+    });
+
+    document.getElementById("confirmMinusOneBtn").addEventListener("click", () => {
+      const current = Number(state.charityPoints || 0);
+      if (current > 0) {
+        state.charityPoints = Math.max(0, Number((current - 1).toFixed(2)));
+        saveState();
+      }
+      document.getElementById("minusOneConfirmBox").classList.remove("open");
+      renderTopRewards();
+    });
+
+    document.getElementById("cancelMinusOneBtn").addEventListener("click", () => {
+      document.getElementById("minusOneConfirmBox").classList.remove("open");
+    });
+
+    document.getElementById("setPointsBtn").addEventListener("click", () => {
+      const current = Number(state.charityPoints || 0);
+      const raw = prompt("Indica o novo total de pontos de Solidariedade:", String(current));
+      if (raw === null) return;
+      const parsed = parseFloat(raw.replace(",", "."));
+      if (!Number.isFinite(parsed) || parsed < 0) {
+        alert("Indica um número válido igual ou maior que 0.");
+        return;
+      }
+      state.charityPoints = Number(parsed.toFixed(2));
+      saveState();
+      renderTopRewards();
+    });
+
+    document.getElementById("exportDataBtn").addEventListener("click", () => {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const today = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `cofre-magico-backup-${today}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importDataBtn").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result || "{}"));
+          if (!imported || typeof imported !== "object" || !imported.balances) {
+            alert("Ficheiro inválido.");
+            return;
+          }
+          if (!confirm("Substituir os dados atuais pelos dados deste ficheiro?")) return;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(imported));
+          state = loadState();
+          selectedMonthKey = "";
+          pendingUndoIdx = null;
+          pendingDeleteIdx = null;
+          bonusChoiceOpen = false;
+          activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+          saveState();
+          renderAll();
+          setActiveView("main");
+          showFeedbackBanner("Dados importados com sucesso!", "info");
+        } catch {
+          alert("Não foi possível ler o ficheiro selecionado.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.querySelector(".coffers-grid").addEventListener("click", (e) => {
+      const emptyToggle = e.target.closest("[data-empty-toggle]");
+      if (emptyToggle) {
+        const k = emptyToggle.dataset.emptyToggle;
+        if (Number(state.balances[k] || 0) <= 0) {
+          activeCofferDrawer = { coffer: k, mode: "empty", msg: "Este cofre já está a 0,00 €." };
+        } else if (activeCofferDrawer.coffer === k && activeCofferDrawer.mode === "empty") {
+          activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+        } else {
+          activeCofferDrawer = { coffer: k, mode: "empty", msg: "" };
+        }
+        renderCofferDrawers();
+        return;
+      }
+
+      const addToggle = e.target.closest("[data-add-toggle]");
+      if (addToggle) {
+        const k = addToggle.dataset.addToggle;
+        if (activeCofferDrawer.coffer === k && activeCofferDrawer.mode === "add") {
+          activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+        } else {
+          activeCofferDrawer = { coffer: k, mode: "add", msg: "" };
+        }
+        renderCofferDrawers();
+        return;
+      }
+
+      const cancelDrawer = e.target.closest("[data-drawer-cancel]");
+      if (cancelDrawer) {
+        activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+        renderCofferDrawers();
+        return;
+      }
+
+      const emptyConfirm = e.target.closest("[data-empty-confirm]");
+      if (emptyConfirm) {
+        const k = emptyConfirm.dataset.emptyConfirm;
+        const currentBal = Number(state.balances[k] || 0);
+        if (currentBal <= 0) {
+          activeCofferDrawer = { coffer: k, mode: "empty", msg: "Este cofre já está vazio." };
+          renderCofferDrawers();
+          return;
+        }
+
+        const previousStreakStart = GOAL_COFFERS.includes(k) ? state.streakStart[k] : null;
+        const previousClaimedMedals = GOAL_COFFERS.includes(k)
+          ? { ...(state.claimedMedals[k] || { bronze: false, silver: false, gold: false }) }
+          : null;
+
+        state.balances[k] = 0;
+
+        if (GOAL_COFFERS.includes(k)) {
+          state.streakStart[k] = null;
+          state.claimedMedals[k] = { bronze: false, silver: false, gold: false };
+        }
+
+        const nowObj = new Date();
+        const now = nowObj.toLocaleString("pt-PT", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        const monthKey = getCurrentMonthKey(nowObj);
+        selectedMonthKey = monthKey;
+        pendingUndoIdx = null;
+        pendingDeleteIdx = null;
+        activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+
+        state.history.unshift({
+          title: `Esvaziar cofre (${COFFER_META[k].name})`,
+          date: now,
+          monthKey,
+          delta: -currentBal,
+          coffer: k,
+          pointsEarned: 0,
+          previousStreakStart,
+          previousClaimedMedals
+        });
+
+        saveState();
+        renderAll();
+        return;
+      }
+
+      const addConfirm = e.target.closest("[data-add-confirm]");
+      if (addConfirm) {
+        const k = addConfirm.dataset.addConfirm;
+        const inp = document.getElementById(`add-coffer-input-${k}`);
+        const amount = parseFloat(inp?.value || "");
+        if (!Number.isFinite(amount) || amount <= 0) {
+          activeCofferDrawer = { coffer: k, mode: "add", msg: "Indica um valor maior que 0 €." };
+          renderCofferDrawers();
+          return;
+        }
+
+        const rounded = Number(amount.toFixed(2));
+        const nowObj = new Date();
+        const nowIso = nowObj.toISOString();
+
+        state.balances[k] = Number((Number(state.balances[k] || 0) + rounded).toFixed(2));
+        registerDepositForMedals(k, rounded, nowIso);
+
+        const now = nowObj.toLocaleString("pt-PT", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        const monthKey = getCurrentMonthKey(nowObj);
+        selectedMonthKey = monthKey;
+        pendingUndoIdx = null;
+        pendingDeleteIdx = null;
+        activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+
+        state.history.unshift({
+          title: `Adicionar fundos (${COFFER_META[k].name})`,
+          date: now,
+          monthKey,
+          delta: rounded,
+          coffer: k
+        });
+
+        saveState();
+        if (k === "poupar") checkStarMilestoneCelebration(true);
+        renderAll();
+        return;
+      }
+
+      const editBtn = e.target.closest("[data-goal-edit]");
+      if (editBtn) {
+        const k = editBtn.dataset.goalEdit;
+        openGoalEditors[k] = !openGoalEditors[k];
+        renderCofferExtras();
+        return;
+      }
+
+      const saveBtn = e.target.closest("[data-goal-save]");
+      if (saveBtn) {
+        const k = saveBtn.dataset.goalSave;
+        const titleInput = document.getElementById(`goal-title-${k}`).value.trim();
+        const targetRaw = parseFloat(document.getElementById(`goal-target-${k}`).value);
+        const targetVal = Number.isFinite(targetRaw) && targetRaw > 0 ? Number(targetRaw.toFixed(2)) : 0;
+
+        state.goals[k] = {
+          title: titleInput,
+          target: targetVal
+        };
+        openGoalEditors[k] = false;
+        saveState();
+        renderCofferExtras();
+      }
+    });
+
+    document.getElementById("medalChoiceContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-medal-choice-id]");
+      if (!btn) return;
+      const choiceId = btn.dataset.medalChoiceId;
+      const toyCoffer = btn.dataset.toy;
+      resolvePendingMedalChoice(choiceId, toyCoffer);
+    });
+
+    document.getElementById("claimBonusBtn").addEventListener("click", () => {
+      const pts = Number(state.charityPoints || 0);
+      if (pts < POINTS_PER_BONUS) return;
+      bonusChoiceOpen = !bonusChoiceOpen;
+      renderTopRewards();
+    });
+
+    document.getElementById("bonusChoiceContainer").addEventListener("click", (e) => {
+      if (e.target.closest("#cancelBonusChoiceBtn")) {
+        bonusChoiceOpen = false;
+        renderTopRewards();
+        return;
+      }
+
+      const toyBtn = e.target.closest("[data-bonus-toy]");
+      if (!toyBtn) return;
+
+      const pts = Number(state.charityPoints || 0);
+      if (pts < POINTS_PER_BONUS) return;
+
+      const split = splitFutureAndToyChoice(BONUS_AMOUNT, toyBtn.dataset.bonusToy);
+      const nowObj = new Date();
+      const nowIso = nowObj.toISOString();
+
+      COFFER_KEYS.forEach((k) => {
+        const added = split.parts[k] || 0;
+        if (added > 0) {
+          state.balances[k] = Number((Number(state.balances[k] || 0) + added).toFixed(2));
+          registerDepositForMedals(k, added, nowIso);
+        }
+      });
+
+      state.charityPoints = Number((pts - POINTS_PER_BONUS).toFixed(2));
+      if (!state.achievementStats) {
+        state.achievementStats = structuredClone(DEFAULT_STATE.achievementStats);
+      }
+      state.achievementStats.charityBonusCount = Number(state.achievementStats.charityBonusCount || 0) + 1;
+      state.achievementStats.charityBonusEur = Number(
+        (Number(state.achievementStats.charityBonusEur || 0) + BONUS_AMOUNT).toFixed(2)
+      );
+      bonusChoiceOpen = false;
+
+      const now = nowObj.toLocaleString("pt-PT", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      const monthKey = getCurrentMonthKey(nowObj);
+      selectedMonthKey = monthKey;
+
+      const toyLabel = split.targetToy === "sonhos" ? "Sonhos" : "Liberdade";
+      state.history.unshift({
+        title: `Bónus Solidariedade (10 pts → ${fmtEUR(split.futureEur)} Futuro & ${fmtEUR(split.toyEur)} ${toyLabel})`,
+        date: now,
+        monthKey,
+        delta: BONUS_AMOUNT,
+        parts: split.parts
+      });
+
+      saveState();
+      checkStarMilestoneCelebration(true);
+      renderAll();
+      showFeedbackBanner(
+        `Recebeste ${fmtEUR(BONUS_AMOUNT)} de bónus: ${fmtEUR(split.futureEur)} em O Meu Futuro e ${fmtEUR(split.toyEur)} em ${toyLabel}!`,
+        "info"
+      );
+    });
+
+    document.getElementById("monthSelect").addEventListener("change", (e) => {
+      selectedMonthKey = e.target.value;
+      renderMonthlySection();
+    });
+
+    document.getElementById("chartMetricSelect").addEventListener("change", () => {
+      renderMonthlySection();
+    });
+
+    document.getElementById("historyList").addEventListener("click", (e) => {
+      const undoBtn = e.target.closest("[data-undo-idx]");
+      if (undoBtn) {
+        const idx = parseInt(undoBtn.dataset.undoIdx, 10);
+        pendingDeleteIdx = null;
+        pendingUndoIdx = pendingUndoIdx === idx ? null : idx;
+        renderHistory();
+        return;
+      }
+
+      const cancelBtn = e.target.closest("[data-undo-cancel]");
+      if (cancelBtn) {
+        pendingUndoIdx = null;
+        renderHistory();
+        return;
+      }
+
+      const confirmUndoBtn = e.target.closest("[data-undo-confirm]");
+      if (confirmUndoBtn) {
+        const idx = parseInt(confirmUndoBtn.dataset.undoConfirm, 10);
+        undoHistoryItem(idx);
+        return;
+      }
+
+      const delChoiceBtn = e.target.closest("[data-del-choice]");
+      if (delChoiceBtn) {
+        const choice = delChoiceBtn.dataset.delChoice;
+        const idx = parseInt(delChoiceBtn.dataset.idx, 10);
+        if (choice === "cancel") {
+          pendingDeleteIdx = null;
+          renderHistory();
+          return;
+        }
+        executeDeleteHistoryItem(idx, choice);
+        return;
+      }
+
+      const btn = e.target.closest(".btn-del-item");
+      if (!btn) return;
+
+      const idx = parseInt(btn.dataset.idx, 10);
+      const item = state.history[idx];
+      if (!item) return;
+
+      pendingUndoIdx = null;
+      pendingDeleteIdx = pendingDeleteIdx === idx ? null : idx;
+      renderHistory();
+    });
+
+    document.querySelectorAll(".type-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.type;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById("amountInput").addEventListener("input", renderPreview);
+
+    document.querySelectorAll(".chip-btn[data-add]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const current = parseFloat(document.getElementById("amountInput").value) || 0;
+        const next = current + parseFloat(btn.dataset.add);
+        document.getElementById("amountInput").value = next.toFixed(2);
+        renderPreview();
+      });
+    });
+
+    document.getElementById("clearAmountBtn").addEventListener("click", () => {
+      document.getElementById("amountInput").value = "";
+      renderPreview();
+    });
+
+    document.getElementById("distributeBtn").addEventListener("click", () => {
+      const amount = parseFloat(document.getElementById("amountInput").value);
+      if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Escreve primeiro um valor maior que 0 €.");
+        return;
+      }
+
+      const nowObj = new Date();
+      const nowIso = nowObj.toISOString();
+      const parts = splitAmount(amount, state.rules[state.mode]);
+
+      COFFER_KEYS.forEach((k) => {
+        const added = parts[k] || 0;
+        if (added > 0) {
+          state.balances[k] = Number((Number(state.balances[k] || 0) + added).toFixed(2));
+          registerDepositForMedals(k, added, nowIso);
+        }
+      });
+
+      const now = nowObj.toLocaleString("pt-PT", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      const monthKey = getCurrentMonthKey(nowObj);
+      selectedMonthKey = monthKey;
+      pendingUndoIdx = null;
+      pendingDeleteIdx = null;
+
+      state.history.unshift({
+        title: `Entrada (${state.mode === "mesada" ? "Mesada" : "Presente"})`,
+        date: now,
+        monthKey,
+        delta: amount,
+        parts: parts
+      });
+
+      document.getElementById("amountInput").value = "";
+      saveState();
+      checkStarMilestoneCelebration(true);
+      renderAll();
+    });
+
+    document.getElementById("spendBtn").addEventListener("click", () => {
+      const coffer = document.getElementById("spendCoffer").value;
+      const amount = parseFloat(document.getElementById("spendAmount").value);
+      const note = document.getElementById("spendNote").value.trim();
+      const statusEl = document.getElementById("spendStatus");
+
+      if (!Number.isFinite(amount) || amount <= 0) {
+        statusEl.textContent = "Indica um valor válido maior que 0 €.";
+        return;
+      }
+
+      if (amount > state.balances[coffer]) {
+        statusEl.textContent = "Saldo insuficiente nesse cofre.";
+        return;
+      }
+
+      if (GOAL_COFFERS.includes(coffer)) {
+        const status = getMedalStatus(coffer);
+        const config = MEDAL_CONFIG[coffer];
+
+        let medalWarning = "";
+        if (status.hasActiveStreak && status.daysToNext > 0) {
+          medalWarning = `\n\nAtenção: faltam ${status.daysToNext} dias para atingir a medalha de ${status.nextTier.name} (${status.nextTier.days} dias • +${fmtEUR(status.nextTier.reward)}). Se retirares agora, a contagem volta ao zero — tens a certeza de que queres perder essa recompensa?`;
+        } else if (status.hasActiveStreak) {
+          medalWarning = `\n\nAtenção: se retirares agora em ${config.label}, a contagem de dias sem mexer volta ao zero. Tens a certeza?`;
+        }
+
+        const confirmed = confirm(
+          `Antes de retirar ${fmtEUR(amount)} de ${COFFER_META[coffer].name}:\nIsto é uma vontade do momento ou já estava planeado há algum tempo?${medalWarning}`
+        );
+        if (!confirmed) {
+          statusEl.textContent = "Retirada cancelada. O teu cofre continua intacto!";
+          return;
+        }
+      }
+
+      const previousStreakStart = GOAL_COFFERS.includes(coffer) ? state.streakStart[coffer] : null;
+      const previousClaimedMedals = GOAL_COFFERS.includes(coffer)
+        ? { ...(state.claimedMedals[coffer] || { bronze: false, silver: false, gold: false }) }
+        : null;
+
+      state.balances[coffer] = Number((state.balances[coffer] - amount).toFixed(2));
+
+      if (GOAL_COFFERS.includes(coffer)) {
+        state.streakStart[coffer] = null;
+        state.claimedMedals[coffer] = { bronze: false, silver: false, gold: false };
+      }
+
+      let pointsEarned = 0;
+      if (coffer === "doacao") {
+        pointsEarned = Number(amount.toFixed(2));
+        state.charityPoints = Number(((state.charityPoints || 0) + pointsEarned).toFixed(2));
+      }
+
+      const nowObj = new Date();
+      const now = nowObj.toLocaleString("pt-PT", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      const monthKey = getCurrentMonthKey(nowObj);
+      selectedMonthKey = monthKey;
+      pendingUndoIdx = null;
+      pendingDeleteIdx = null;
+      const cofferLabel = COFFER_META[coffer]?.name || coffer;
+
+      state.history.unshift({
+        title: note ? `${cofferLabel}: ${note}` : `Saída (${cofferLabel})`,
+        date: now,
+        monthKey,
+        delta: -amount,
+        coffer: coffer,
+        pointsEarned,
+        previousStreakStart,
+        previousClaimedMedals
+      });
+
+      document.getElementById("spendAmount").value = "";
+      document.getElementById("spendNote").value = "";
+      statusEl.textContent = "Movimento registado com sucesso!";
+      saveState();
+      renderAll();
+
+      if (coffer === "doacao") {
+        showFeedbackBanner(
+          `Parabéns por ajudares quem mais precisa, continua a ajudar para ganhares pontos. (+${fmtPts(pointsEarned)} pts)`,
+          "charity"
+        );
+      } else {
+        showFeedbackBanner("", "info");
+        document.getElementById("actionFeedback").style.display = "none";
+      }
+    });
+
+    document.getElementById("saveRulesBtn").addEventListener("click", () => {
+      const statusEl = document.getElementById("rulesStatus");
+      const nextRules = { mesada: {}, presente: {} };
+
+      for (const mode of ["mesada", "presente"]) {
+        let sum = 0;
+        for (const k of COFFER_KEYS) {
+          const val = parseInt(document.getElementById(`${mode}_${k}`).value, 10);
+          if (!Number.isFinite(val) || val < 0) {
+            statusEl.textContent = "Verifica os valores introduzidos.";
+            return;
+          }
+          nextRules[mode][k] = val;
+          sum += val;
+        }
+        if (sum !== 100) {
+          statusEl.textContent = `As percentagens de "${mode}" têm de somar 100% (atualmente somam ${sum}%).`;
+          return;
+        }
+      }
+
+      state.rules = nextRules;
+      saveState();
+      renderAll();
+      statusEl.textContent = "Percentagens guardadas com sucesso!";
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      if (!confirm("Tens a certeza de que queres apagar todos os saldos e movimentos?")) return;
+      const keepRules = state.rules;
+      const keepGoals = state.goals;
+      const keepPins = state.pins;
+      const keepWelcome = state.welcomeMessage;
+      state = structuredClone(DEFAULT_STATE);
+      state.rules = keepRules;
+      state.goals = keepGoals;
+      state.pins = keepPins;
+      state.welcomeMessage = keepWelcome;
+      state.streakStart = {
+        sonhos: null,
+        liberdade: null
+      };
+      pendingUndoIdx = null;
+      pendingDeleteIdx = null;
+      bonusChoiceOpen = false;
+      activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+      saveState();
+      renderAll();
+      setActiveView("main");
+      showFeedbackBanner("Saldos e movimentos repostos a zero.", "info");
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        const swCode = `
+          const CACHE_NAME = "cofre-magico-v21";
+          self.addEventListener("install", (e) => {
+            e.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll(["./", "./index.html"]))
+            );
+            self.skipWaiting();
+          });
+          self.addEventListener("fetch", (e) => {
+            if (e.request.method !== "GET") return;
+            e.respondWith(
+              fetch(e.request)
+                .then((res) => {
+                  const clone = res.clone();
+                  caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
+                  return res;
+                })
+                .catch(() => caches.match(e.request))
+            );
+          });
+        `;
+        const blob = new Blob([swCode], { type: "application/javascript" });
+        const swUrl = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      });
+    }
+
+    updateLiveClock();
+    setInterval(updateLiveClock, 1000);
+    evaluateMedalRewards();
+    checkStarMilestoneCelebration(false);
+    renderAll();
+  </script>
+</body>
+</html>
