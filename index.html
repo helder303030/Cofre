@@ -107,20 +107,26 @@
     }
 
     .btn-achievements {
-      background: #4f46e5;
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
       color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.82rem;
-      font-weight: 800;
+      border: 2px solid #fef08a;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      letter-spacing: 0.01em;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-achievements:hover {
-      background: #4338ca;
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.36);
     }
 
     .achievements-drawer {
@@ -241,6 +247,38 @@
       font-size: 1.15rem;
       font-weight: 800;
       color: #9d174d;
+    }
+
+    .ach-grand-total {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #eef2ff, #fef9c3);
+      border: 2px solid #818cf8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: #1e1b4b;
+    }
+
+    .ach-grand-total-label {
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+
+    .ach-grand-total-sub {
+      font-size: 0.75rem;
+      color: #4338ca;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .ach-grand-total-value {
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: #15803d;
     }
 
     .header {
@@ -606,6 +644,21 @@
       flex-shrink: 0;
     }
 
+    .btn-info-top {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-info-top:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
     .btn-config {
       background: rgba(255, 255, 255, 0.22);
       color: #fff;
@@ -636,6 +689,48 @@
       background: #fde047;
     }
 
+    .info-section-block {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .info-section-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .info-section-heading {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #312e81;
+      margin-bottom: 6px;
+    }
+
+    .info-list {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+
+    .info-list li {
+      margin-bottom: 5px;
+    }
+
+    .parents-responsibility-box {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-top: 8px;
+    }
+
     .pin-gate {
       display: none;
       background: #ffffff;
@@ -660,10 +755,10 @@
     }
 
     .pin-row input {
-      max-width: 180px;
+      max-width: 210px;
       padding: 9px 12px;
       font-size: 0.95rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
     }
 
     .pin-error {
@@ -671,6 +766,73 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: #b91c1c;
+    }
+
+    .btn-link-subtle {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .recovery-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+
+    .alert-warning-box {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .alert-info-box {
+      background: #eef2ff;
+      border: 1.5px solid #a5b4fc;
+      color: #312e81;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .recovery-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .recovery-tab-btn {
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .recovery-tab-btn.active {
+      background: #eef2ff;
+      color: var(--primary);
+      border-color: #818cf8;
     }
 
     .pin-config-grid {
@@ -1716,7 +1878,8 @@
   <div class="top-greeting-row" id="topGreetingRow">
     <div class="welcome-text" id="welcomeBanner"></div>
     <button type="button" class="btn-achievements" id="toggleAchievementsBtn" aria-expanded="false">
-      Conquistas
+      <span aria-hidden="true">🏆</span>
+      <span>Conquistas!</span>
     </button>
   </div>
 
@@ -1735,6 +1898,14 @@
       </div>
       <div class="ach-charity-value" id="charityBonusTotalEur">0,00 €</div>
     </div>
+
+    <div class="ach-grand-total">
+      <div>
+        <div class="ach-grand-total-label">Total de euros já acumulado em tudo</div>
+        <div class="ach-grand-total-sub" id="grandTotalBreakdownText">Medalhas (0,00 €) + Solidariedade (0,00 €)</div>
+      </div>
+      <div class="ach-grand-total-value" id="grandTotalEarnedEur">0,00 €</div>
+    </div>
   </div>
 
   <div class="header">
@@ -1744,6 +1915,7 @@
         <div class="app-sub">Aprender a construir o meu futuro e realizar sonhos</div>
       </div>
       <div class="header-actions">
+        <button type="button" class="btn-info-top" id="openInfoPageBtn">Informações</button>
         <button type="button" class="btn-parents" id="openParentsAreaBtn">Área dos Pais</button>
         <button type="button" class="btn-config" id="toggleConfigBtn">Definições</button>
       </div>
@@ -1761,29 +1933,75 @@
     </div>
   </div>
 
-  <!-- Pedido de palavra-passe para Definições -->
-  <div class="pin-gate" id="settingsPinGate">
-    <div style="font-weight: 800; font-size: 0.96rem;">Código de acesso às Definições</div>
-    <div class="small-note" style="margin-top: 2px;">Introduz a palavra-passe para abrir a página de Definições.</div>
-    <div class="pin-row">
-      <input type="password" id="settingsPinInput" inputmode="numeric" placeholder="Palavra-passe" />
-      <button type="button" class="btn-confirm-yes" id="unlockSettingsBtn">Entrar</button>
-      <button type="button" class="btn-confirm-no" id="cancelSettingsPinBtn">Cancelar</button>
+  <!-- Página isolada: Informações / Como funciona a aplicação -->
+  <div class="dedicated-page" id="infoPage">
+    <div class="dedicated-topbar">
+      <div class="dedicated-page-title">Informações • Como funciona o Cofre Mágico</div>
+      <button type="button" class="btn-back-main" id="backFromInfoBtn">← Voltar aos cofres</button>
     </div>
-    <div class="pin-error" id="settingsPinError" style="display: none;">Palavra-passe incorreta.</div>
+
+    <div class="card">
+      <span class="step-badge">Guia rápido • Primeira utilização</span>
+      <h2>Como funciona a aplicação e quais são as regras</h2>
+
+      <div class="info-section-block">
+        <div class="info-section-heading">1. Os 4 cofres e a divisão do dinheiro</div>
+        <ul class="info-list">
+          <li><strong>O Meu Futuro:</strong> poupança de longo prazo com marcos de estrelas.</li>
+          <li><strong>Sonhos (Grande Brinquedo):</strong> para objetivos maiores e com percurso de medalhas.</li>
+          <li><strong>Liberdade (Pequeno Brinquedo):</strong> para compras do dia a dia ou pequenos desejos e com percurso de medalhas.</li>
+          <li><strong>Solidariedade:</strong> para ajudar os outros e somar pontos de solidariedade.</li>
+          <li>Podes alternar entre <strong>Mesada</strong> e <strong>Presente</strong> (cada modo tem percentagens próprias definidas pelos pais).</li>
+        </ul>
+      </div>
+
+      <div class="info-section-block">
+        <div class="info-section-heading">2. Regras das medalhas e início da contagem dos dias</div>
+        <ul class="info-list">
+          <li><strong>Início da contagem:</strong> a contagem é feita em <strong>dias civis</strong> e começa no dia civil em que entra dinheiro no respetivo cofre (<strong>Liberdade</strong> ou <strong>Sonhos</strong>). Se o cofre ficar a zero ou se houver retirada desse cofre, a contagem reinicia.</li>
+          <li><strong>Cofre Liberdade:</strong> <strong>15 dias</strong> (Bronze • +1,00 €), <strong>30 dias</strong> (Prata • +2,00 €) e <strong>60 dias</strong> (Ouro • +5,00 €).</li>
+          <li><strong>Cofre Sonhos:</strong> <strong>30 dias</strong> (Bronze • +1,00 €), <strong>60 dias</strong> (Prata • +2,00 €) e <strong>120 dias</strong> (Ouro • +5,00 €).</li>
+          <li><strong>Divisão da recompensa da medalha:</strong> <strong>50%</strong> vai para <strong>O Meu Futuro</strong> e <strong>50%</strong> vai para o cofre de brinquedos à escolha (<strong>Liberdade</strong> ou <strong>Sonhos</strong>).</li>
+        </ul>
+      </div>
+
+      <div class="info-section-block">
+        <div class="info-section-heading">3. Regras das estrelas (O Meu Futuro)</div>
+        <ul class="info-list">
+          <li>As estrelas acompanham o saldo acumulado em <strong>O Meu Futuro</strong> nos marcos de <strong>25 €</strong>, <strong>50 €</strong>, <strong>75 €</strong>, <strong>100 €</strong> e <strong>150 €</strong>.</li>
+          <li>Ao atingir um novo patamar, surge uma celebração especial no ecrã.</li>
+        </ul>
+      </div>
+
+      <div class="info-section-block">
+        <div class="info-section-heading">4. Regras do bónus de Solidariedade</div>
+        <ul class="info-list">
+          <li>Cada <strong>1,00 €</strong> registado em <strong>Solidariedade</strong> soma <strong>1 ponto</strong>.</li>
+          <li>Ao juntar <strong>10 pontos</strong>, podes desbloquear um bónus de <strong>5,00 €</strong>, dividido em <strong>2,50 €</strong> para <strong>O Meu Futuro</strong> e <strong>2,50 €</strong> à escolha entre <strong>Liberdade</strong> ou <strong>Sonhos</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="info-section-block">
+        <div class="info-section-heading">5. Outras funcionalidades e segurança local</div>
+        <ul class="info-list">
+          <li><strong>Resumo mensal e gráfico:</strong> consulta entradas, saídas e saldo líquido por mês em cada cofre.</li>
+          <li><strong>Histórico:</strong> cada movimento permite voltar atrás (desfazer) ou apagar; limpar todo o histórico exige o código próprio.</li>
+          <li><strong>Exportar / Importar:</strong> guarda ou restaura cópias de segurança em ficheiro <code>.json</code> no dispositivo.</li>
+          <li><strong>Recuperação de palavras-passe:</strong> se não existir código de recuperação próprio, existe uma reposição única que se apaga após ser usada. Se esquecerem o PIN e o código de recuperação, devem <strong>contactar o criador para solicitar a chave mestra</strong>, sendo obrigados a definir um novo PIN e um novo código de recuperação próprio ao entrar.</li>
+        </ul>
+      </div>
+
+      <div class="parents-responsibility-box">
+        Atenção para os pais: ao atingir um objetivo, uma medalha ou um bónus, os pais são responsáveis por atribuir e entregar o bónus ou recompensa à criança na prática.
+      </div>
+    </div>
   </div>
 
-  <!-- Pedido de palavra-passe para Área dos Pais -->
-  <div class="pin-gate" id="parentsPinGate">
-    <div style="font-weight: 800; font-size: 0.96rem; color: #312e81;">Palavra-passe da Área dos Pais</div>
-    <div class="small-note" style="margin-top: 2px;">Introduz a palavra-passe para entrar na página dedicada aos pais.</div>
-    <div class="pin-row">
-      <input type="password" id="parentsPinInput" inputmode="numeric" placeholder="Palavra-passe" />
-      <button type="button" class="btn-confirm-yes" id="unlockParentsBtn">Entrar</button>
-      <button type="button" class="btn-confirm-no" id="cancelParentsPinBtn">Cancelar</button>
-    </div>
-    <div class="pin-error" id="parentsPinError" style="display: none;">Palavra-passe incorreta.</div>
-  </div>
+  <!-- Bloco de acesso e recuperação para Definições -->
+  <div class="pin-gate" id="settingsPinGate"></div>
+
+  <!-- Bloco de acesso e recuperação para Área dos Pais -->
+  <div class="pin-gate" id="parentsPinGate"></div>
 
   <!-- Página isolada: Definições (apenas mensagem de boas-vindas, percentagens e importar/exportar) -->
   <div class="dedicated-page" id="settingsPage">
@@ -1862,7 +2080,7 @@
     </div>
   </div>
 
-  <!-- Página isolada: Área dos Pais (palavras-passe centralizadas e gestão parental) -->
+  <!-- Página isolada: Área dos Pais (palavras-passe centralizadas, código de recuperação e gestão parental) -->
   <div class="dedicated-page" id="parentsPage">
     <div class="dedicated-topbar">
       <div class="dedicated-page-title">Área dos Pais</div>
@@ -1870,11 +2088,13 @@
     </div>
 
     <div class="card">
-      <span class="step-badge">Segurança • Palavras-passe</span>
-      <h2>Gestão de todas as palavras-passe</h2>
+      <span class="step-badge">Segurança • Palavras-passe e recuperação</span>
+      <h2>Gestão de palavras-passe e código de recuperação</h2>
       <p class="small-note" style="margin-top: 0; margin-bottom: 12px;">
-        Todas as palavras-passe da aplicação ficam centralizadas aqui.
+        Todas as palavras-passe da aplicação e o código de recuperação próprio ficam centralizados aqui.
       </p>
+
+      <div id="parentsRecoveryStatusBanner"></div>
 
       <div class="pin-config-grid">
         <div>
@@ -1891,7 +2111,12 @@
         </div>
       </div>
 
-      <button type="button" class="btn-primary" id="savePinsBtn">Guardar palavras-passe</button>
+      <div style="margin-top: 10px; margin-bottom: 10px;">
+        <label for="cfgRecoveryCode">Código de recuperação próprio (para repor o PIN se esquecer)</label>
+        <input type="text" id="cfgRecoveryCode" maxlength="24" placeholder="Define o teu código de recuperação (ex: FAMILIA26)" />
+      </div>
+
+      <button type="button" class="btn-primary" id="savePinsBtn">Guardar palavras-passe e recuperação</button>
       <div class="small-note" id="pinsStatus"></div>
     </div>
 
@@ -2187,6 +2412,8 @@
     const DEFAULT_SETTINGS_PIN = "1234";
     const DEFAULT_PARENTS_PIN = "1234";
     const DEFAULT_CLEAR_HISTORY_PIN = "0000";
+    // Chave mestra de suporte reutilizável
+    const MASTER_EMERGENCY_KEY = "0852";
 
     const MEDAL_CONFIG = {
       liberdade: {
@@ -2238,6 +2465,8 @@
         settings: DEFAULT_SETTINGS_PIN,
         clearHistory: DEFAULT_CLEAR_HISTORY_PIN
       },
+      recoveryCode: "",
+      oneTimeRecoveryUsed: false,
       balances: {
         poupar: 0,
         sonhos: 0,
@@ -2302,6 +2531,8 @@
             settings: normalizePin(parsed.pins?.settings, DEFAULT_SETTINGS_PIN),
             clearHistory: normalizePin(parsed.pins?.clearHistory, DEFAULT_CLEAR_HISTORY_PIN)
           },
+          recoveryCode: typeof parsed.recoveryCode === "string" ? parsed.recoveryCode.trim() : "",
+          oneTimeRecoveryUsed: Boolean(parsed.oneTimeRecoveryUsed),
           balances,
           rules: {
             mesada: { ...DEFAULT_STATE.rules.mesada, ...(parsed.rules?.mesada || {}) },
@@ -2337,26 +2568,352 @@
     let bonusChoiceOpen = false;
     let activeCofferDrawer = { coffer: null, mode: null, msg: "" };
     let historyCollapsed = false;
-    let activeView = "main"; // "main" | "settings" | "parents"
+    let activeView = "main"; // "main" | "info" | "settings" | "parents"
     let achievementsOpen = false;
     const openGoalEditors = { sonhos: false, liberdade: false };
+
+    const gateUi = {
+      settings: { open: false, mode: "login", recoveryTab: "personal", error: "", info: "" },
+      parents: { open: false, mode: "login", recoveryTab: "personal", error: "", info: "" }
+    };
 
     let confettiAnimId = null;
     const celebrationQueue = [];
     let celebrationActive = false;
 
+    function hasOwnRecoveryCode() {
+      return Boolean(String(state.recoveryCode || "").trim());
+    }
+
+    function canUseOneTimeRecovery() {
+      return !hasOwnRecoveryCode() && !state.oneTimeRecoveryUsed;
+    }
+
+    function renderGateBox(target) {
+      const gateEl = document.getElementById(target === "settings" ? "settingsPinGate" : "parentsPinGate");
+      const ui = gateUi[target];
+      if (!ui.open) {
+        gateEl.classList.remove("open");
+        gateEl.innerHTML = "";
+        return;
+      }
+
+      gateEl.classList.add("open");
+      const targetLabel = target === "settings" ? "Definições" : "Área dos Pais";
+      const hasPersonal = hasOwnRecoveryCode();
+      const oneTimeAvailable = canUseOneTimeRecovery();
+
+      if (ui.mode === "login") {
+        gateEl.innerHTML = `
+          <div style="font-weight: 800; font-size: 0.96rem; color: #312e81;">
+            Palavra-passe — ${escapeHtml(targetLabel)}
+          </div>
+          <div class="small-note" style="margin-top: 2px;">
+            Introduz a palavra-passe para entrar.
+          </div>
+          <div class="pin-row">
+            <input type="password" id="${target}PinInput" inputmode="numeric" placeholder="Palavra-passe" />
+            <button type="button" class="btn-confirm-yes" data-gate-action="unlock" data-gate-target="${target}">Entrar</button>
+            <button type="button" class="btn-confirm-no" data-gate-action="cancel" data-gate-target="${target}">Cancelar</button>
+          </div>
+          <div style="margin-top: 10px;">
+            <button type="button" class="btn-link-subtle" data-gate-action="open-recovery" data-gate-target="${target}">
+              Esqueci-me da palavra-passe / Recuperar
+            </button>
+          </div>
+          ${ui.info ? `<div class="small-note" style="color: #15803d; font-weight: 700;">${escapeHtml(ui.info)}</div>` : ""}
+          ${ui.error ? `<div class="pin-error">${escapeHtml(ui.error)}</div>` : ""}
+        `;
+        const inp = document.getElementById(`${target}PinInput`);
+        if (inp) inp.focus();
+        return;
+      }
+
+      let defaultTab = ui.recoveryTab;
+      if (defaultTab === "onetime" && !oneTimeAvailable) {
+        defaultTab = hasPersonal ? "personal" : "master";
+      }
+      if (defaultTab === "personal" && !hasPersonal && oneTimeAvailable) {
+        defaultTab = "onetime";
+      }
+      if (defaultTab === "personal" && !hasPersonal && !oneTimeAvailable) {
+        defaultTab = "master";
+      }
+
+      let tabButtonsHtml = "";
+      if (oneTimeAvailable) {
+        tabButtonsHtml += `<button type="button" class="recovery-tab-btn ${defaultTab === "onetime" ? "active" : ""}" data-rec-tab="onetime" data-gate-target="${target}">Reposição única</button>`;
+      }
+      if (hasPersonal) {
+        tabButtonsHtml += `<button type="button" class="recovery-tab-btn ${defaultTab === "personal" ? "active" : ""}" data-rec-tab="personal" data-gate-target="${target}">Código de recuperação</button>`;
+      }
+      tabButtonsHtml += `<button type="button" class="recovery-tab-btn ${defaultTab === "master" ? "active" : ""}" data-rec-tab="master" data-gate-target="${target}">Chave mestra</button>`;
+
+      let bodyHtml = "";
+      if (defaultTab === "onetime") {
+        bodyHtml = `
+          <div class="alert-warning-box">
+            ⚠️ Atenção: ainda não definiste um código de recuperação próprio. Esta reposição direta é de <strong>uso único e apaga-se assim que for utilizada</strong> — ao entrares, deves configurar logo o teu código de recuperação próprio na Área dos Pais.
+          </div>
+          <label for="${target}NewPinInput">Novo PIN para ${escapeHtml(targetLabel)}</label>
+          <input type="password" id="${target}NewPinInput" inputmode="numeric" maxlength="12" placeholder="Ex: 4321" style="max-width: 210px; margin-bottom: 10px;" />
+          <div class="pin-row" style="margin-top: 4px;">
+            <button type="button" class="btn-confirm-yes" data-gate-action="confirm-onetime" data-gate-target="${target}">Usar reposição única e guardar PIN</button>
+            <button type="button" class="btn-confirm-no" data-gate-action="back-login" data-gate-target="${target}">Voltar</button>
+          </div>
+        `;
+      } else if (defaultTab === "personal") {
+        bodyHtml = `
+          <div class="alert-info-box">
+            Introduz o teu <strong>código de recuperação próprio</strong> para definir uma nova palavra-passe sem perder saldos nem histórico.
+          </div>
+          <label for="${target}RecCodeInput">Código de recuperação próprio</label>
+          <input type="text" id="${target}RecCodeInput" maxlength="24" placeholder="Código de recuperação" style="max-width: 240px; margin-bottom: 8px;" />
+          <label for="${target}NewPinInput">Nova palavra-passe para ${escapeHtml(targetLabel)}</label>
+          <input type="password" id="${target}NewPinInput" inputmode="numeric" maxlength="12" placeholder="Nova palavra-passe" style="max-width: 210px; margin-bottom: 10px;" />
+          <div class="pin-row" style="margin-top: 4px;">
+            <button type="button" class="btn-confirm-yes" data-gate-action="confirm-personal" data-gate-target="${target}">Repor palavra-passe</button>
+            <button type="button" class="btn-confirm-no" data-gate-action="back-login" data-gate-target="${target}">Voltar</button>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="alert-info-box">
+            Caso não saibas nem a palavra-passe nem o código de recuperação, <strong>contacta o criador da aplicação e solicita a chave mestra</strong>. Após entrares com a chave mestra, serás obrigado a definir uma <strong>nova palavra-passe</strong> e um <strong>novo código de recuperação próprio</strong>.
+          </div>
+          <label for="${target}MasterInput">Chave mestra</label>
+          <input type="password" id="${target}MasterInput" placeholder="Chave mestra" style="max-width: 240px; margin-bottom: 10px;" />
+          <div class="pin-row" style="margin-top: 4px;">
+            <button type="button" class="btn-confirm-yes" data-gate-action="confirm-master" data-gate-target="${target}">Validar chave mestra</button>
+            <button type="button" class="btn-confirm-no" data-gate-action="back-login" data-gate-target="${target}">Voltar</button>
+          </div>
+        `;
+      }
+
+      gateEl.innerHTML = `
+        <div style="font-weight: 800; font-size: 0.96rem; color: #312e81; margin-bottom: 8px;">
+          Recuperar acesso — ${escapeHtml(targetLabel)}
+        </div>
+        <div class="recovery-tabs">${tabButtonsHtml}</div>
+        <div class="recovery-box">${bodyHtml}</div>
+        ${ui.error ? `<div class="pin-error">${escapeHtml(ui.error)}</div>` : ""}
+      `;
+    }
+
+    function renderParentsRecoveryBanner() {
+      const banner = document.getElementById("parentsRecoveryStatusBanner");
+      if (!banner) return;
+
+      if (hasOwnRecoveryCode()) {
+        banner.innerHTML = `
+          <div class="alert-info-box">
+            ✓ Código de recuperação próprio ativo. Se esqueceres a palavra-passe, podes recuperá-la com este código (ou pedir a chave mestra ao criador caso esqueças ambos).
+          </div>
+        `;
+      } else if (!state.oneTimeRecoveryUsed) {
+        banner.innerHTML = `
+          <div class="alert-warning-box">
+            ⚠️ Ainda não definiste um código de recuperação próprio. Se esqueceres a palavra-passe, existe apenas uma <strong>reposição direta de uso único que se apaga assim que for utilizada</strong>. Define já o teu código de recuperação abaixo.
+          </div>
+        `;
+      } else {
+        banner.innerHTML = `
+          <div class="alert-warning-box">
+            ⚠️ A reposição única já foi utilizada anteriormente e encontra-se desativada. Define um código de recuperação próprio abaixo ou solicita a chave mestra ao criador em caso de emergência.
+          </div>
+        `;
+      }
+    }
+
+    function openGate(target) {
+      const other = target === "settings" ? "parents" : "settings";
+      gateUi[other].open = false;
+      renderGateBox(other);
+
+      const willOpen = !gateUi[target].open;
+      gateUi[target] = {
+        open: willOpen,
+        mode: "login",
+        recoveryTab: hasOwnRecoveryCode() ? "personal" : (canUseOneTimeRecovery() ? "onetime" : "master"),
+        error: "",
+        info: ""
+      };
+      renderGateBox(target);
+    }
+
+    function handleGateClick(e) {
+      const tabBtn = e.target.closest("[data-rec-tab]");
+      if (tabBtn) {
+        const target = tabBtn.dataset.gateTarget;
+        gateUi[target].recoveryTab = tabBtn.dataset.recTab;
+        gateUi[target].error = "";
+        renderGateBox(target);
+        return;
+      }
+
+      const actionBtn = e.target.closest("[data-gate-action]");
+      if (!actionBtn) return;
+
+      const action = actionBtn.dataset.gateAction;
+      const target = actionBtn.dataset.gateTarget;
+
+      if (action === "cancel") {
+        gateUi[target].open = false;
+        gateUi[target].error = "";
+        renderGateBox(target);
+        return;
+      }
+
+      if (action === "open-recovery") {
+        gateUi[target].mode = "recovery";
+        gateUi[target].recoveryTab = hasOwnRecoveryCode()
+          ? "personal"
+          : (canUseOneTimeRecovery() ? "onetime" : "master");
+        gateUi[target].error = "";
+        renderGateBox(target);
+        return;
+      }
+
+      if (action === "back-login") {
+        gateUi[target].mode = "login";
+        gateUi[target].error = "";
+        renderGateBox(target);
+        return;
+      }
+
+      if (action === "unlock") {
+        const entered = String(document.getElementById(`${target}PinInput`)?.value || "").trim();
+        const expected = target === "settings"
+          ? (state.pins?.settings || DEFAULT_SETTINGS_PIN)
+          : (state.pins?.parents || DEFAULT_PARENTS_PIN);
+
+        if (entered === expected) {
+          gateUi[target].open = false;
+          gateUi[target].error = "";
+          renderGateBox(target);
+          syncConfigInputs();
+          setActiveView(target);
+        } else {
+          gateUi[target].error = "Palavra-passe incorreta.";
+          renderGateBox(target);
+        }
+        return;
+      }
+
+      if (action === "confirm-onetime") {
+        if (!canUseOneTimeRecovery()) {
+          gateUi[target].error = "A reposição única já não está disponível.";
+          renderGateBox(target);
+          return;
+        }
+        const newPin = String(document.getElementById(`${target}NewPinInput`)?.value || "").trim();
+        if (!newPin) {
+          gateUi[target].error = "Escreve uma nova palavra-passe.";
+          renderGateBox(target);
+          return;
+        }
+
+        if (target === "settings") {
+          state.pins.settings = newPin;
+        } else {
+          state.pins.parents = newPin;
+        }
+        state.oneTimeRecoveryUsed = true;
+        saveState();
+
+        gateUi[target] = {
+          open: false,
+          mode: "login",
+          recoveryTab: "master",
+          error: "",
+          info: ""
+        };
+        renderGateBox(target);
+        syncConfigInputs();
+        setActiveView(target);
+        showFeedbackBanner(
+          "Reposição única utilizada e desativada. Configura agora o teu código de recuperação próprio na Área dos Pais.",
+          "info"
+        );
+        return;
+      }
+
+      if (action === "confirm-personal") {
+        const enteredCode = String(document.getElementById(`${target}RecCodeInput`)?.value || "").trim();
+        const newPin = String(document.getElementById(`${target}NewPinInput`)?.value || "").trim();
+
+        if (!hasOwnRecoveryCode() || enteredCode !== state.recoveryCode) {
+          gateUi[target].error = "Código de recuperação incorreto.";
+          renderGateBox(target);
+          return;
+        }
+        if (!newPin) {
+          gateUi[target].error = "Escreve uma nova palavra-passe.";
+          renderGateBox(target);
+          return;
+        }
+
+        if (target === "settings") {
+          state.pins.settings = newPin;
+        } else {
+          state.pins.parents = newPin;
+        }
+        saveState();
+
+        gateUi[target] = {
+          open: true,
+          mode: "login",
+          recoveryTab: "personal",
+          error: "",
+          info: "Palavra-passe atualizada! Já podes entrar com a nova palavra-passe."
+        };
+        renderGateBox(target);
+        syncConfigInputs();
+        return;
+      }
+
+      if (action === "confirm-master") {
+        const enteredMaster = String(document.getElementById(`${target}MasterInput`)?.value || "").trim();
+        if (enteredMaster !== MASTER_EMERGENCY_KEY) {
+          gateUi[target].error = "Chave mestra inválida. Contacta o criador da aplicação para solicitar a chave mestra.";
+          renderGateBox(target);
+          return;
+        }
+
+        gateUi[target].open = false;
+        gateUi[target].error = "";
+        renderGateBox(target);
+        state.recoveryCode = "";
+        saveState();
+        syncConfigInputs();
+        setActiveView("parents");
+        showFeedbackBanner(
+          "Acesso com chave mestra concluído: define obrigatoriamente uma nova palavra-passe e um novo código de recuperação próprio.",
+          "info"
+        );
+      }
+    }
+
     function setActiveView(viewName) {
       activeView = viewName;
-      document.getElementById("settingsPinGate").classList.remove("open");
-      document.getElementById("parentsPinGate").classList.remove("open");
+      gateUi.settings.open = false;
+      gateUi.parents.open = false;
+      renderGateBox("settings");
+      renderGateBox("parents");
 
       const mainEl = document.getElementById("mainAppContent");
+      const infoPage = document.getElementById("infoPage");
       const settingsPage = document.getElementById("settingsPage");
       const parentsPage = document.getElementById("parentsPage");
 
       mainEl.style.display = viewName === "main" ? "block" : "none";
+      infoPage.classList.toggle("open", viewName === "info");
       settingsPage.classList.toggle("open", viewName === "settings");
       parentsPage.classList.toggle("open", viewName === "parents");
+
+      if (viewName === "parents") {
+        renderParentsRecoveryBanner();
+      }
 
       if (viewName !== "main") {
         achievementsOpen = false;
@@ -2431,12 +2988,13 @@
         }
       ];
 
+      // Medalhas sempre coloridas por defeito (bronze, prata e ouro)
       document.getElementById("achievementsMedalsGrid").innerHTML = cards
         .map((c) => {
           const isLit = c.count > 0;
           return `
             <div class="ach-medal-box ${isLit ? c.litClass : ""}">
-              ${renderMedalSvg(isLit, c.tier)}
+              ${renderMedalSvg(true, c.tier)}
               <div class="ach-medal-name">${c.title}</div>
               <div class="ach-medal-count">Ganhou ${c.count} ${c.count === 1 ? "vez" : "vezes"}</div>
               <div class="ach-medal-eur">Total: ${fmtEUR(c.eur)}</div>
@@ -2445,11 +3003,19 @@
         })
         .join("");
 
+      const medalsTotalEur = Number(
+        (Number(stats.bronzeEur || 0) + Number(stats.silverEur || 0) + Number(stats.goldEur || 0)).toFixed(2)
+      );
       const charityBonusCount = Number(stats.charityBonusCount || 0);
       const charityBonusEur = Number(stats.charityBonusEur || 0);
+      const grandTotalEur = Number((medalsTotalEur + charityBonusEur).toFixed(2));
+
       document.getElementById("charityBonusHistoryCaption").textContent =
         `${charityBonusCount} ${charityBonusCount === 1 ? "bónus recebido" : "bónus recebidos"}`;
       document.getElementById("charityBonusTotalEur").textContent = fmtEUR(charityBonusEur);
+      document.getElementById("grandTotalBreakdownText").textContent =
+        `Medalhas (${fmtEUR(medalsTotalEur)}) + Solidariedade (${fmtEUR(charityBonusEur)})`;
+      document.getElementById("grandTotalEarnedEur").textContent = fmtEUR(grandTotalEur);
     }
 
     function launchConfettiBurst(durationMs = 5000) {
@@ -2896,12 +3462,12 @@
     }
 
     function renderMedalSvg(filled, tier) {
-      const ribbonFill = filled ? "#ef4444" : "#cbd5e1";
-      const ribbonDark = filled ? "#b91c1c" : "#94a3b8";
-      const outerFill = filled ? tier.fill : "#f1f5f9";
-      const outerStroke = filled ? tier.stroke : "#94a3b8";
-      const innerFill = filled ? tier.inner : "#ffffff";
-      const starFill = filled ? "#ffffff" : "#cbd5e1";
+      const ribbonFill = filled ? "#ef4444" : "#fca5a5";
+      const ribbonDark = filled ? "#b91c1c" : "#ef4444";
+      const outerFill = tier.fill;
+      const outerStroke = tier.stroke;
+      const innerFill = tier.inner;
+      const starFill = filled ? "#ffffff" : "#fef9c3";
 
       return `
         <svg class="medal-icon-svg" viewBox="0 0 32 32" aria-hidden="true">
@@ -3371,6 +3937,9 @@
       renderMonthlySection();
       renderHistory();
       renderHistoryCollapse();
+      if (activeView === "parents") {
+        renderParentsRecoveryBanner();
+      }
     }
 
     function syncConfigInputs() {
@@ -3378,6 +3947,7 @@
       document.getElementById("cfgParentsPin").value = state.pins?.parents || DEFAULT_PARENTS_PIN;
       document.getElementById("cfgSettingsPin").value = state.pins?.settings || DEFAULT_SETTINGS_PIN;
       document.getElementById("cfgClearHistoryPin").value = state.pins?.clearHistory || DEFAULT_CLEAR_HISTORY_PIN;
+      document.getElementById("cfgRecoveryCode").value = state.recoveryCode || "";
       ["mesada", "presente"].forEach((mode) => {
         COFFER_KEYS.forEach((k) => {
           document.getElementById(`${mode}_${k}`).value = state.rules[mode][k];
@@ -3590,6 +4160,18 @@
       renderAchievementsDrawer();
     });
 
+    document.getElementById("openInfoPageBtn").addEventListener("click", () => {
+      if (activeView === "info") {
+        setActiveView("main");
+        return;
+      }
+      setActiveView("info");
+    });
+
+    document.getElementById("backFromInfoBtn").addEventListener("click", () => {
+      setActiveView("main");
+    });
+
     document.getElementById("closeCelebrationBtn").addEventListener("click", () => {
       showNextCelebration();
     });
@@ -3600,74 +4182,27 @@
       }
     });
 
-    // Definições: abre PIN ou regressa à vista principal se já estiver na página de Definições
     document.getElementById("toggleConfigBtn").addEventListener("click", () => {
       if (activeView === "settings") {
         setActiveView("main");
         return;
       }
-      document.getElementById("parentsPinGate").classList.remove("open");
-      const gate = document.getElementById("settingsPinGate");
-      const willOpen = !gate.classList.contains("open");
-      gate.classList.toggle("open", willOpen);
-      document.getElementById("settingsPinError").style.display = "none";
-      const inp = document.getElementById("settingsPinInput");
-      inp.value = "";
-      if (willOpen) inp.focus();
+      openGate("settings");
     });
 
-    document.getElementById("unlockSettingsBtn").addEventListener("click", () => {
-      const entered = document.getElementById("settingsPinInput").value.trim();
-      const expected = state.pins?.settings || DEFAULT_SETTINGS_PIN;
-      if (entered === expected) {
-        document.getElementById("settingsPinError").style.display = "none";
-        syncConfigInputs();
-        setActiveView("settings");
-      } else {
-        document.getElementById("settingsPinError").style.display = "block";
-      }
-    });
-
-    document.getElementById("cancelSettingsPinBtn").addEventListener("click", () => {
-      document.getElementById("settingsPinGate").classList.remove("open");
-      document.getElementById("settingsPinError").style.display = "none";
-    });
-
-    document.getElementById("backFromSettingsBtn").addEventListener("click", () => {
-      setActiveView("main");
-    });
-
-    // Área dos Pais: abre PIN ou regressa à vista principal se já estiver na Área dos Pais
     document.getElementById("openParentsAreaBtn").addEventListener("click", () => {
       if (activeView === "parents") {
         setActiveView("main");
         return;
       }
-      document.getElementById("settingsPinGate").classList.remove("open");
-      const gate = document.getElementById("parentsPinGate");
-      const willOpen = !gate.classList.contains("open");
-      gate.classList.toggle("open", willOpen);
-      document.getElementById("parentsPinError").style.display = "none";
-      const inp = document.getElementById("parentsPinInput");
-      inp.value = "";
-      if (willOpen) inp.focus();
+      openGate("parents");
     });
 
-    document.getElementById("unlockParentsBtn").addEventListener("click", () => {
-      const entered = document.getElementById("parentsPinInput").value.trim();
-      const expected = state.pins?.parents || DEFAULT_PARENTS_PIN;
-      if (entered === expected) {
-        document.getElementById("parentsPinError").style.display = "none";
-        syncConfigInputs();
-        setActiveView("parents");
-      } else {
-        document.getElementById("parentsPinError").style.display = "block";
-      }
-    });
+    document.getElementById("settingsPinGate").addEventListener("click", handleGateClick);
+    document.getElementById("parentsPinGate").addEventListener("click", handleGateClick);
 
-    document.getElementById("cancelParentsPinBtn").addEventListener("click", () => {
-      document.getElementById("parentsPinGate").classList.remove("open");
-      document.getElementById("parentsPinError").style.display = "none";
+    document.getElementById("backFromSettingsBtn").addEventListener("click", () => {
+      setActiveView("main");
     });
 
     document.getElementById("backFromParentsBtn").addEventListener("click", () => {
@@ -3688,10 +4223,16 @@
       const nextParentsPin = document.getElementById("cfgParentsPin").value.trim();
       const nextSettingsPin = document.getElementById("cfgSettingsPin").value.trim();
       const nextClearPin = document.getElementById("cfgClearHistoryPin").value.trim();
+      const nextRecoveryCode = document.getElementById("cfgRecoveryCode").value.trim();
       const statusEl = document.getElementById("pinsStatus");
 
       if (!nextParentsPin || !nextSettingsPin || !nextClearPin) {
         statusEl.textContent = "Todas as palavras-passe têm de ter pelo menos 1 carácter.";
+        return;
+      }
+
+      if (!nextRecoveryCode) {
+        statusEl.textContent = "Define um código de recuperação próprio para guardar.";
         return;
       }
 
@@ -3700,8 +4241,10 @@
         settings: nextSettingsPin,
         clearHistory: nextClearPin
       };
+      state.recoveryCode = nextRecoveryCode;
       saveState();
-      statusEl.textContent = "Palavras-passe guardadas com sucesso!";
+      renderParentsRecoveryBanner();
+      statusEl.textContent = "Palavras-passe e código de recuperação guardados com sucesso!";
     });
 
     document.getElementById("openClearHistoryBtn").addEventListener("click", () => {
@@ -4318,11 +4861,15 @@
       const keepRules = state.rules;
       const keepGoals = state.goals;
       const keepPins = state.pins;
+      const keepRecoveryCode = state.recoveryCode;
+      const keepOneTimeUsed = state.oneTimeRecoveryUsed;
       const keepWelcome = state.welcomeMessage;
       state = structuredClone(DEFAULT_STATE);
       state.rules = keepRules;
       state.goals = keepGoals;
       state.pins = keepPins;
+      state.recoveryCode = keepRecoveryCode;
+      state.oneTimeRecoveryUsed = keepOneTimeUsed;
       state.welcomeMessage = keepWelcome;
       state.streakStart = {
         sonhos: null,
@@ -4341,7 +4888,7 @@
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         const swCode = `
-          const CACHE_NAME = "cofre-magico-v21";
+          const CACHE_NAME = "cofre-magico-v23";
           self.addEventListener("install", (e) => {
             e.waitUntil(
               caches.open(CACHE_NAME).then((cache) => cache.addAll(["./", "./index.html"]))
