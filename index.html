@@ -78,26 +78,19 @@
       letter-spacing: 0.02em;
     }
 
-    .top-greeting-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    .welcome-box {
       background: #eef2ff;
       border: 1px solid #c7d2fe;
       color: #312e81;
       border-radius: 14px;
-      padding: 9px 12px 9px 14px;
+      padding: 10px 14px;
       margin-bottom: 10px;
       box-shadow: 0 2px 6px rgba(79, 70, 229, 0.08);
-      flex-wrap: wrap;
     }
 
     .welcome-text {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      flex: 1;
-      min-width: 140px;
       word-break: break-word;
     }
 
@@ -107,33 +100,38 @@
       color: #4338ca;
     }
 
-    .top-nav-pills {
+    .action-pills-bar {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .btn-tasks-dynamic {
+      flex: 1;
+      min-width: 145px;
+      justify-content: center;
       background: linear-gradient(135deg, #10b981, #059669);
       color: #ffffff;
       border: 2px solid #a7f3d0;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.84rem;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
       font-weight: 900;
       letter-spacing: 0.01em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-tasks-dynamic:hover {
-      transform: translateY(-1px) scale(1.03);
-      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
     }
 
     .btn-tasks-dynamic.has-pending {
@@ -141,7 +139,7 @@
     }
 
     @keyframes tasksPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
       50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
     }
 
@@ -155,26 +153,28 @@
     }
 
     .btn-achievements {
+      flex: 1;
+      min-width: 145px;
+      justify-content: center;
       background: linear-gradient(135deg, #f59e0b, #ec4899);
       color: #ffffff;
       border: 2px solid #fef08a;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.84rem;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
       font-weight: 900;
       letter-spacing: 0.01em;
       cursor: pointer;
-      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28);
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-achievements:hover {
-      transform: translateY(-1px) scale(1.02);
-      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.36);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
     }
 
     .achievements-drawer {
@@ -1031,7 +1031,6 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    /* Estilos da página de Tarefas Diárias */
     .task-topic-card {
       border: 1.5px solid #e2e8f0;
       border-radius: 16px;
@@ -1137,6 +1136,49 @@
       font-size: 0.7rem;
       font-weight: 800;
       margin-left: 6px;
+    }
+
+    .task-submitted-banner {
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .task-submitted-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .task-submitted-sub {
+      font-size: 0.78rem;
+      color: #047857;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .btn-reopen-draft {
+      background: #ffffff;
+      color: #065f46;
+      border: 1.5px solid #34d399;
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-reopen-draft:hover {
+      background: #d1fae5;
     }
 
     .task-review-box {
@@ -2203,19 +2245,20 @@
     <span class="live-clock-time" id="liveTimeText">--:--:--</span>
   </div>
 
-  <div class="top-greeting-row" id="topGreetingRow">
+  <div class="welcome-box">
     <div class="welcome-text" id="welcomeBanner"></div>
-    <div class="top-nav-pills">
-      <button type="button" class="btn-tasks-dynamic" id="openTasksPageBtn">
-        <span aria-hidden="true">✅</span>
-        <span>Tarefas</span>
-        <span class="tasks-pending-badge" id="topTasksPendingBadge" style="display: none;">0</span>
-      </button>
-      <button type="button" class="btn-achievements" id="toggleAchievementsBtn" aria-expanded="false">
-        <span aria-hidden="true">🏆</span>
-        <span>Conquistas!</span>
-      </button>
-    </div>
+  </div>
+
+  <div class="action-pills-bar" id="actionPillsBar">
+    <button type="button" class="btn-tasks-dynamic" id="openTasksPageBtn">
+      <span aria-hidden="true">✅</span>
+      <span>Tarefas</span>
+      <span class="tasks-pending-badge" id="topTasksPendingBadge" style="display: none;">0</span>
+    </button>
+    <button type="button" class="btn-achievements" id="toggleAchievementsBtn" aria-expanded="false">
+      <span aria-hidden="true">🏆</span>
+      <span>Conquistas!</span>
+    </button>
   </div>
 
   <div class="achievements-drawer" id="achievementsDrawer" aria-label="Conquistas acumuladas">
@@ -2253,7 +2296,7 @@
     </div>
   </div>
 
-  <div class="header">
+  <div class="header" id="mainBlueHeader">
     <div class="header-top">
       <div>
         <div class="app-title">Cofre Mágico</div>
@@ -2319,13 +2362,12 @@
       </div>
 
       <div class="info-section-block">
-        <div class="info-section-heading">4. Regras das Tarefas Diárias, validação e bónus</div>
+        <div class="info-section-heading">4. Regras das Tarefas Diárias, submissão, validação e bónus</div>
         <ul class="info-list">
-          <li><strong>Respostas em rascunho:</strong> na página <strong>Tarefas</strong>, a criança responde <strong>Sim</strong> ou <strong>Não</strong> às perguntas do dia organizadas por tópicos. As respostas não contam pontos sozinhas.</li>
-          <li><strong>Resumo rápido e validação dos pais:</strong> aparece um resumo rápido com todas as perguntas e respostas dadas; os pais podem retificar qualquer resposta e validar com o <strong>código dos pais</strong> para os pontos entrarem na barra.</li>
-          <li><strong>Reabertura dos "Não":</strong> após validação, as respostas confirmadas como <strong>Sim</strong> ficam concluídas nesse dia civil. As que ficaram como <strong>Não</strong> continuam disponíveis nesse mesmo dia: se a criança realizar a tarefa mais tarde e responder <strong>Sim</strong>, a resposta volta aos rascunhos para nova validação dos pais.</li>
-          <li><strong>Meta e bónus 50/50:</strong> ao atingir a meta de pontos definida pelos pais (ex.: 20 pts), surge uma celebração com confetis e é atribuído o bónus em dinheiro dividido <strong>50% para O Meu Futuro</strong> e <strong>50% à escolha entre Liberdade ou Sonhos</strong>.</li>
-          <li><strong>Gestão e acompanhamento:</strong> na página de Tarefas existe uma vista por <strong>Semana / Mês</strong> para acompanhar quantos dias cada hábito foi cumprido, ajuste manual de pontos pelos pais e histórico com opção de voltar atrás e apagar. Na <strong>Área dos Pais</strong> é possível editar perguntas, tópicos, pontos e metas.</li>
+          <li><strong>Responder e submeter à análise:</strong> na página <strong>Tarefas</strong>, a criança responde <strong>Sim</strong> ou <strong>Não</strong> e clica em <strong>Submeter à análise</strong>. As respostas ficam ocultas num estado submetido para manter o ecrã limpo, podendo ser reabertas com a seta caso queira retificar antes da validação.</li>
+          <li><strong>Resumo rápido e validação dos pais:</strong> aparece o resumo rápido para os pais reverem, retificarem se preciso e validarem com o <strong>código dos pais</strong>.</li>
+          <li><strong>Reabertura dos "Não":</strong> após validação, as respostas confirmadas como <strong>Sim</strong> ficam concluídas nesse dia civil. As que ficaram como <strong>Não</strong> continuam disponíveis nesse mesmo dia: se a criança realizar a tarefa mais tarde e responder <strong>Sim</strong>, volta a poder submeter para validação.</li>
+          <li><strong>Meta e bónus 50/50:</strong> ao atingir a meta de pontos definida pelos pais, surge uma celebração com confetis e o bónus é dividido <strong>50% para O Meu Futuro</strong> e <strong>50% à escolha entre Liberdade ou Sonhos</strong>.</li>
         </ul>
       </div>
 
@@ -2357,7 +2399,7 @@
   <div class="dedicated-page" id="tasksPage">
     <div class="dedicated-topbar">
       <div class="dedicated-page-title">Tarefas Diárias & Hábitos</div>
-      <button type="button" class="btn-back-main" id="backFromTasksBtn">← Voltar aos cofres</button>
+      <button type="button" class="btn-back-main" id="backFromTasksBtn">← Voltar ao início</button>
     </div>
 
     <div class="card" style="background: #ecfdf5; border-color: #6ee7b7;">
@@ -2373,17 +2415,14 @@
     </div>
 
     <div class="card">
-      <span class="step-badge">Hoje • Responde Sim ou Não</span>
+      <span class="step-badge">Hoje • Responde e submete</span>
       <h2>Perguntas do dia (<span id="tasksTodayDateLabel"></span>)</h2>
-      <p class="small-note" style="margin-top: 0; margin-bottom: 12px;">
-        Responde às perguntas abaixo. As respostas ficam em rascunho e só contam pontos depois de os pais validarem com o código.
-      </p>
       <div id="tasksQuestionsContainer"></div>
     </div>
 
     <div class="card">
       <span class="step-badge">Resumo rápido & Validação dos Pais</span>
-      <h2>Resumo das respostas de hoje</h2>
+      <h2>Resumo das respostas</h2>
       <div id="tasksQuickSummaryContainer"></div>
     </div>
 
@@ -2500,7 +2539,7 @@
     </div>
   </div>
 
-  <!-- Página isolada: Área dos Pais (palavras-passe, gestão das tarefas/metas e manutenção) -->
+  <!-- Página isolada: Área dos Pais -->
   <div class="dedicated-page" id="parentsPage">
     <div class="dedicated-topbar">
       <div class="dedicated-page-title">Área dos Pais</div>
@@ -2603,7 +2642,6 @@
   <!-- Conteúdo principal da aplicação -->
   <div id="mainAppContent">
     <div class="rewards-section" aria-label="Recompensas e progresso">
-      <!-- Ranking de Estrelas no topo -->
       <div class="reward-card reward-card-stars-top">
         <div class="stars-ranking-header">
           <div class="reward-card-title" style="margin-bottom: 0;">Ranking de Estrelas • O Meu Futuro</div>
@@ -2613,14 +2651,12 @@
         <div class="reward-caption" id="futureStarsCaption"></div>
       </div>
 
-      <!-- Percurso das Medalhas -->
       <div class="reward-card reward-card-medals">
         <div class="reward-card-title">Percurso das Medalhas • Prémios (50% Futuro • 50% Brinquedos à escolha)</div>
         <div class="medal-rewards-grid" id="medalRewardsSummary"></div>
         <div id="medalChoiceContainer"></div>
       </div>
 
-      <!-- Grelha inferior: Progresso das Tarefas + Pontos Solidariedade -->
       <div class="bottom-rewards-grid">
         <div class="reward-card reward-card-tasks">
           <div class="reward-card-title">
@@ -3012,6 +3048,7 @@
         currentPoints: 0,
         questions: structuredClone(DEFAULT_TASK_QUESTIONS),
         dailyDrafts: {},
+        dailySubmitted: {},
         dailyValidated: {},
         pendingBonusChoices: [],
         history: []
@@ -3059,6 +3096,7 @@
         currentPoints: Math.max(0, Number(rawTasks.currentPoints || 0)),
         questions,
         dailyDrafts: rawTasks.dailyDrafts && typeof rawTasks.dailyDrafts === "object" ? rawTasks.dailyDrafts : {},
+        dailySubmitted: rawTasks.dailySubmitted && typeof rawTasks.dailySubmitted === "object" ? rawTasks.dailySubmitted : {},
         dailyValidated: rawTasks.dailyValidated && typeof rawTasks.dailyValidated === "object" ? rawTasks.dailyValidated : {},
         pendingBonusChoices: Array.isArray(rawTasks.pendingBonusChoices) ? rawTasks.pendingBonusChoices : [],
         history: Array.isArray(rawTasks.history) ? rawTasks.history : []
@@ -3126,6 +3164,7 @@
     let selectedTasksMonthKey = "";
     let taskManualAdjustOpen = false;
     let editingParentTaskId = null;
+    let taskSubmitErrorMsg = "";
     const openGoalEditors = { sonhos: false, liberdade: false };
 
     const gateUi = {
@@ -3467,8 +3506,12 @@
       const tasksPage = document.getElementById("tasksPage");
       const settingsPage = document.getElementById("settingsPage");
       const parentsPage = document.getElementById("parentsPage");
+      const blueHeader = document.getElementById("mainBlueHeader");
 
       mainEl.style.display = viewName === "main" ? "block" : "none";
+      if (blueHeader) {
+        blueHeader.style.display = viewName === "tasks" ? "none" : "block";
+      }
       infoPage.classList.toggle("open", viewName === "info");
       tasksPage.classList.toggle("open", viewName === "tasks");
       settingsPage.classList.toggle("open", viewName === "settings");
@@ -4014,7 +4057,7 @@
     }
 
     /* =========================================================================
-       LÓGICA DAS TAREFAS DIÁRIAS, VALIDAÇÃO DOS PAIS, HISTÓRICO E BÓNUS 50/50
+       LÓGICA DAS TAREFAS DIÁRIAS, SUBMISSÃO, VALIDAÇÃO DOS PAIS E BÓNUS 50/50
        ========================================================================= */
 
     function getTodayDrafts() {
@@ -4023,6 +4066,17 @@
         state.tasks.dailyDrafts[todayKey] = {};
       }
       return state.tasks.dailyDrafts[todayKey];
+    }
+
+    function getTodaySubmittedFlag() {
+      const todayKey = getTodayDateKey();
+      return Boolean(state.tasks.dailySubmitted?.[todayKey]);
+    }
+
+    function setTodaySubmittedFlag(val) {
+      const todayKey = getTodayDateKey();
+      if (!state.tasks.dailySubmitted) state.tasks.dailySubmitted = {};
+      state.tasks.dailySubmitted[todayKey] = Boolean(val);
     }
 
     function getTodayValidated() {
@@ -4220,19 +4274,33 @@
 
       const drafts = getTodayDrafts();
       const validated = getTodayValidated();
-
-      // Agrupar perguntas por tópico
-      const topicsMap = new Map();
-      state.tasks.questions.forEach((q) => {
-        const topic = q.topic || "Tarefas domésticas";
-        if (!topicsMap.has(topic)) topicsMap.set(topic, []);
-        topicsMap.get(topic).push(q);
-      });
-
+      const isSubmitted = getTodaySubmittedFlag();
       const qContainer = document.getElementById("tasksQuestionsContainer");
+
       if (!state.tasks.questions.length) {
         qContainer.innerHTML = `<div class="small-note">Ainda não existem perguntas configuradas. Os pais podem adicionar perguntas na Área dos Pais.</div>`;
+      } else if (isSubmitted) {
+        const answeredCount = state.tasks.questions.filter((q) => validated[q.id] !== "yes" && (drafts[q.id] === "yes" || drafts[q.id] === "no")).length;
+        qContainer.innerHTML = `
+          <div class="task-submitted-banner">
+            <div>
+              <div class="task-submitted-title">✓ Respostas submetidas à análise</div>
+              <div class="task-submitted-sub">${answeredCount} ${answeredCount === 1 ? "resposta enviada" : "respostas enviadas"} no resumo abaixo para validação dos pais.</div>
+            </div>
+            <button type="button" class="btn-reopen-draft" id="reopenDraftAnswersBtn" title="Voltar atrás para retificar respostas">
+              <span>↶</span>
+              <span>Retificar respostas</span>
+            </button>
+          </div>
+        `;
       } else {
+        const topicsMap = new Map();
+        state.tasks.questions.forEach((q) => {
+          const topic = q.topic || "Tarefas domésticas";
+          if (!topicsMap.has(topic)) topicsMap.set(topic, []);
+          topicsMap.get(topic).push(q);
+        });
+
         let html = "";
         topicsMap.forEach((questions, topic) => {
           html += `
@@ -4244,8 +4312,8 @@
           `;
 
           questions.forEach((q) => {
-            const valStatus = validated[q.id]; // "yes" | "no" | undefined
-            const draftStatus = drafts[q.id]; // "yes" | "no" | undefined
+            const valStatus = validated[q.id];
+            const draftStatus = drafts[q.id];
 
             if (valStatus === "yes") {
               html += `
@@ -4279,6 +4347,14 @@
 
           html += `</div>`;
         });
+
+        html += `
+          <button type="button" class="btn-primary" id="submitDraftAnswersBtn">
+            Submeter à análise
+          </button>
+          ${taskSubmitErrorMsg ? `<div class="pin-error">${escapeHtml(taskSubmitErrorMsg)}</div>` : ""}
+        `;
+
         qContainer.innerHTML = html;
       }
 
@@ -4291,6 +4367,7 @@
       const container = document.getElementById("tasksQuickSummaryContainer");
       const drafts = getTodayDrafts();
       const validated = getTodayValidated();
+      const isSubmitted = getTodaySubmittedFlag();
 
       const pendingItems = [];
       let pendingYesPoints = 0;
@@ -4308,19 +4385,30 @@
 
       let summaryHtml = `
         <div class="small-note" style="margin-top: 0; margin-bottom: 10px;">
-          Já validadas com Sim hoje: <strong>${validatedYesCount}</strong> • Pendentes de validação: <strong>${pendingItems.length}</strong> (${pendingYesPoints} ${pendingYesPoints === 1 ? "ponto" : "pontos"} em rascunho)
+          Já validadas com Sim hoje: <strong>${validatedYesCount}</strong> • Submetidas / pendentes de validação: <strong>${pendingItems.length}</strong> (${pendingYesPoints} ${pendingYesPoints === 1 ? "ponto" : "pontos"})
         </div>
       `;
 
       if (!pendingItems.length) {
         summaryHtml += `
           <div class="alert-info-box" style="margin-bottom: 10px;">
-            Não existem respostas novas em rascunho neste momento. Quando a criança responder Sim ou Não acima, aparece aqui o resumo rápido para validar com o código dos pais.
+            Não existem respostas submetidas a aguardar validação neste momento.
           </div>
         `;
       } else {
         summaryHtml += `<div class="task-review-box">`;
-        summaryHtml += `<div style="font-weight: 800; font-size: 0.9rem; color: #78350f; margin-bottom: 8px;">Resumo rápido para revisão dos pais (podes retificar antes de validar):</div>`;
+        summaryHtml += `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+            <div style="font-weight: 800; font-size: 0.9rem; color: #78350f;">
+              Resumo rápido para validação dos pais:
+            </div>
+            ${
+              isSubmitted
+                ? `<button type="button" class="btn-reopen-draft" style="padding: 5px 10px; font-size: 0.76rem;" id="reopenDraftFromSummaryBtn">↶ Reabrir para retificar</button>`
+                : ""
+            }
+          </div>
+        `;
 
         pendingItems.forEach(({ question, answer }) => {
           summaryHtml += `
@@ -4350,7 +4438,6 @@
         `;
       }
 
-      // Secção de ajuste manual exclusivo dos pais
       summaryHtml += `
         <div style="margin-top: 12px;">
           <button type="button" class="btn-mini" id="toggleTaskManualAdjustBtn">
@@ -4390,7 +4477,7 @@
 
     function getCurrentWeekDateKeys() {
       const now = new Date();
-      const dayOfWeek = now.getDay(); // 0=Dom, 1=Seg...
+      const dayOfWeek = now.getDay();
       const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
       const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
       const keys = [];
@@ -4408,7 +4495,6 @@
 
       modeSelect.value = tasksPeriodMode;
 
-      // Recolher meses disponíveis em dailyValidated + mês atual
       const monthSet = new Set([getCurrentMonthKey()]);
       Object.keys(state.tasks.dailyValidated || {}).forEach((dKey) => {
         if (/^\d{4}-\d{2}-\d{2}$/.test(dKey)) {
@@ -5419,23 +5505,48 @@
     });
 
     document.getElementById("tasksPage").addEventListener("click", (e) => {
-      // Responder Sim ou Não (tanto nas perguntas como no resumo rápido)
       const ynBtn = e.target.closest("[data-task-answer]");
       if (ynBtn) {
         const qId = ynBtn.dataset.qid;
-        const ans = ynBtn.dataset.taskAnswer; // "yes" | "no"
+        const ans = ynBtn.dataset.taskAnswer;
         const validated = getTodayValidated();
         if (validated[qId] === "yes") return;
 
         const drafts = getTodayDrafts();
         drafts[qId] = drafts[qId] === ans ? undefined : ans;
         if (!drafts[qId]) delete drafts[qId];
+        taskSubmitErrorMsg = "";
         saveState();
         renderTasksPage();
         return;
       }
 
-      // Validar respostas em rascunho com código dos pais
+      if (e.target.closest("#submitDraftAnswersBtn")) {
+        const drafts = getTodayDrafts();
+        const validated = getTodayValidated();
+        const hasAnyAnswer = state.tasks.questions.some(
+          (q) => validated[q.id] !== "yes" && (drafts[q.id] === "yes" || drafts[q.id] === "no")
+        );
+        if (!hasAnyAnswer) {
+          taskSubmitErrorMsg = "Responde a pelo menos uma pergunta antes de submeter à análise.";
+          renderTasksPage();
+          return;
+        }
+        taskSubmitErrorMsg = "";
+        setTodaySubmittedFlag(true);
+        saveState();
+        renderTasksPage();
+        return;
+      }
+
+      if (e.target.closest("#reopenDraftAnswersBtn") || e.target.closest("#reopenDraftFromSummaryBtn")) {
+        setTodaySubmittedFlag(false);
+        taskSubmitErrorMsg = "";
+        saveState();
+        renderTasksPage();
+        return;
+      }
+
       if (e.target.closest("#confirmValidateTasksBtn")) {
         const enteredPin = String(document.getElementById("validateTasksPinInput")?.value || "").trim();
         const expectedPin = state.pins?.parents || DEFAULT_PARENTS_PIN;
@@ -5475,6 +5586,7 @@
 
         if (!validatedDetails.length) return;
 
+        setTodaySubmittedFlag(false);
         state.tasks.currentPoints = Number((Number(state.tasks.currentPoints || 0) + addedPoints).toFixed(2));
         const nowStr = new Date().toLocaleString("pt-PT", {
           day: "2-digit",
@@ -5498,14 +5610,12 @@
         return;
       }
 
-      // Abrir/fechar ajuste manual de pontos
       if (e.target.closest("#toggleTaskManualAdjustBtn")) {
         taskManualAdjustOpen = !taskManualAdjustOpen;
         renderTasksQuickSummary();
         return;
       }
 
-      // Confirmar ajuste manual de pontos
       if (e.target.closest("#confirmManualTaskAdjustBtn")) {
         const deltaRaw = parseFloat(document.getElementById("manualTaskPointsDelta")?.value || "");
         const noteRaw = String(document.getElementById("manualTaskPointsNote")?.value || "").trim();
@@ -5552,7 +5662,6 @@
         return;
       }
 
-      // Escolher cofre para os 50% do bónus das tarefas
       const taskBonusBtn = e.target.closest("[data-task-bonus-id]");
       if (taskBonusBtn) {
         resolvePendingTaskBonusChoice(taskBonusBtn.dataset.taskBonusId, taskBonusBtn.dataset.toy);
@@ -5641,7 +5750,6 @@
       }
     });
 
-    // Gestão das Tarefas na Área dos Pais
     document.getElementById("saveTasksGoalBtn").addEventListener("click", () => {
       const goalPts = parseInt(document.getElementById("cfgTasksGoalPoints").value, 10);
       const bonusVal = parseFloat(document.getElementById("cfgTasksBonusAmount").value);
@@ -5735,10 +5843,6 @@
         renderTasksProgressWidgets();
       }
     });
-
-    /* =========================================================================
-       RESTANTES EVENTOS DA APLICAÇÃO
-       ========================================================================= */
 
     document.getElementById("toggleAchievementsBtn").addEventListener("click", () => {
       achievementsOpen = !achievementsOpen;
@@ -5899,65 +6003,231 @@
 
     document.getElementById("setPointsBtn").addEventListener("click", () => {
       const current = Number(state.charityPoints || 0);
-      const raw = prompt("Indica o novo total de pontos de Solidariedade:", String(current));
+      const raw = prompt("Indica o novo total de pontos de solidariedade:", String(current));
       if (raw === null) return;
-      const parsed = parseFloat(raw.replace(",", "."));
-      if (!Number.isFinite(parsed) || parsed < 0) {
-        alert("Indica um número válido igual ou maior que 0.");
-        return;
-      }
-      state.charityPoints = Number(parsed.toFixed(2));
+      const val = parseFloat(raw.replace(",", "."));
+      if (!Number.isFinite(val) || val < 0) return;
+      state.charityPoints = Number(val.toFixed(2));
       saveState();
       renderTopRewards();
     });
 
-    document.getElementById("exportDataBtn").addEventListener("click", () => {
-      const dataStr = JSON.stringify(state, null, 2);
-      const blob = new Blob([dataStr], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      const today = new Date().toISOString().slice(0, 10);
-      a.href = url;
-      a.download = `cofre-magico-backup-${today}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+    document.getElementById("claimBonusBtn").addEventListener("click", () => {
+      const pts = Number(state.charityPoints || 0);
+      if (pts < POINTS_PER_BONUS) return;
+      bonusChoiceOpen = !bonusChoiceOpen;
+      renderTopRewards();
     });
 
-    document.getElementById("importDataBtn").addEventListener("click", () => {
-      document.getElementById("importFileInput").click();
+    document.getElementById("bonusChoiceContainer").addEventListener("click", (e) => {
+      if (e.target.id === "cancelBonusChoiceBtn") {
+        bonusChoiceOpen = false;
+        renderTopRewards();
+        return;
+      }
+
+      const toyBtn = e.target.closest("[data-bonus-toy]");
+      if (!toyBtn) return;
+
+      const pts = Number(state.charityPoints || 0);
+      if (pts < POINTS_PER_BONUS) return;
+
+      const targetToy = toyBtn.dataset.bonusToy === "sonhos" ? "sonhos" : "liberdade";
+      const nowObj = new Date();
+      const monthKey = getCurrentMonthKey(nowObj);
+      const split = splitFutureAndToyChoice(BONUS_AMOUNT, targetToy);
+      const nowIso = nowObj.toISOString();
+
+      state.charityPoints = Math.max(0, Number((pts - POINTS_PER_BONUS).toFixed(2)));
+      state.balances.poupar = Number((state.balances.poupar + split.futureEur).toFixed(2));
+      state.balances[targetToy] = Number((state.balances[targetToy] + split.toyEur).toFixed(2));
+
+      if (split.toyEur > 0 && !state.streakStart[targetToy]) {
+        state.streakStart[targetToy] = nowIso;
+      }
+
+      if (!state.achievementStats) {
+        state.achievementStats = structuredClone(DEFAULT_STATE.achievementStats);
+      }
+      state.achievementStats.charityBonusCount = Number(state.achievementStats.charityBonusCount || 0) + 1;
+      state.achievementStats.charityBonusEur = Number(
+        (Number(state.achievementStats.charityBonusEur || 0) + BONUS_AMOUNT).toFixed(2)
+      );
+
+      selectedMonthKey = monthKey;
+      bonusChoiceOpen = false;
+
+      const toyLabel = targetToy === "sonhos" ? "Sonhos" : "Liberdade";
+      state.history.unshift({
+        title: `Bónus Solidariedade (10 pts) → +${fmtEUR(split.futureEur)} Futuro & +${fmtEUR(split.toyEur)} ${toyLabel}`,
+        date: nowObj.toLocaleString("pt-PT", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        }),
+        monthKey,
+        delta: BONUS_AMOUNT,
+        parts: split.parts
+      });
+
+      saveState();
+      checkStarMilestoneCelebration(true);
+      renderAll();
+      showFeedbackBanner(
+        `Bónus desbloqueado! ${fmtEUR(split.futureEur)} em O Meu Futuro e ${fmtEUR(split.toyEur)} em ${toyLabel}.`,
+        "charity"
+      );
     });
 
-    document.getElementById("importFileInput").addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const imported = JSON.parse(String(reader.result || "{}"));
-          if (!imported || typeof imported !== "object" || !imported.balances) {
-            alert("Ficheiro inválido.");
-            return;
-          }
-          if (!confirm("Substituir os dados atuais pelos dados deste ficheiro?")) return;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(imported));
-          state = loadState();
-          saveState();
-          pendingUndoIdx = null;
-          pendingDeleteIdx = null;
-          bonusChoiceOpen = false;
+    document.getElementById("medalChoiceContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-medal-choice-id]");
+      if (!btn) return;
+      resolvePendingMedalChoice(btn.dataset.medalChoiceId, btn.dataset.toy);
+    });
+
+    document.querySelector(".coffers-grid").addEventListener("click", (e) => {
+      const emptyBtn = e.target.closest("[data-empty-toggle]");
+      if (emptyBtn) {
+        const key = emptyBtn.dataset.emptyToggle;
+        if (activeCofferDrawer.coffer === key && activeCofferDrawer.mode === "empty") {
           activeCofferDrawer = { coffer: null, mode: null, msg: "" };
-          selectedMonthKey = "";
-          renderAll();
-          showFeedbackBanner("Dados importados com sucesso!", "info");
-        } catch {
-          alert("Não foi possível ler o ficheiro selecionado.");
-        } finally {
-          e.target.value = "";
+        } else {
+          activeCofferDrawer = { coffer: key, mode: "empty", msg: "" };
         }
-      };
-      reader.readAsText(file);
+        renderCofferDrawers();
+        return;
+      }
+
+      const addBtn = e.target.closest("[data-add-toggle]");
+      if (addBtn) {
+        const key = addBtn.dataset.addToggle;
+        if (activeCofferDrawer.coffer === key && activeCofferDrawer.mode === "add") {
+          activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+        } else {
+          activeCofferDrawer = { coffer: key, mode: "add", msg: "" };
+        }
+        renderCofferDrawers();
+        return;
+      }
+
+      const cancelBtn = e.target.closest("[data-drawer-cancel]");
+      if (cancelBtn) {
+        activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+        renderCofferDrawers();
+        return;
+      }
+
+      const emptyConfirmBtn = e.target.closest("[data-empty-confirm]");
+      if (emptyConfirmBtn) {
+        const key = emptyConfirmBtn.dataset.emptyConfirm;
+        const currentBal = Number(state.balances[key] || 0);
+        if (currentBal <= 0) {
+          activeCofferDrawer = { coffer: key, mode: "empty", msg: "Este cofre já está vazio (0,00 €)." };
+          renderCofferDrawers();
+          return;
+        }
+
+        const nowObj = new Date();
+        const monthKey = getCurrentMonthKey(nowObj);
+        selectedMonthKey = monthKey;
+
+        const prevStreak = state.streakStart?.[key] || null;
+        const prevClaimed = state.claimedMedals?.[key] ? { ...state.claimedMedals[key] } : null;
+
+        state.balances[key] = 0;
+        if (GOAL_COFFERS.includes(key)) {
+          state.streakStart[key] = null;
+          state.claimedMedals[key] = { bronze: false, silver: false, gold: false };
+        }
+
+        state.history.unshift({
+          title: `Esvaziar cofre: ${COFFER_META[key].name}`,
+          date: nowObj.toLocaleString("pt-PT", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          }),
+          monthKey,
+          delta: -currentBal,
+          coffer: key,
+          previousStreakStart: prevStreak,
+          previousClaimedMedals: prevClaimed
+        });
+
+        activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+        saveState();
+        renderAll();
+        showFeedbackBanner(`Cofre ${COFFER_META[key].name} esvaziado (${fmtEUR(currentBal)}).`, "info");
+        return;
+      }
+
+      const addConfirmBtn = e.target.closest("[data-add-confirm]");
+      if (addConfirmBtn) {
+        const key = addConfirmBtn.dataset.addConfirm;
+        const inp = document.getElementById(`add-coffer-input-${key}`);
+        const val = parseFloat(inp?.value || "");
+        if (!Number.isFinite(val) || val <= 0) {
+          activeCofferDrawer = { coffer: key, mode: "add", msg: "Introduz um valor maior que 0 €." };
+          renderCofferDrawers();
+          return;
+        }
+
+        const amount = Number(val.toFixed(2));
+        const nowObj = new Date();
+        const monthKey = getCurrentMonthKey(nowObj);
+        const nowIso = nowObj.toISOString();
+        selectedMonthKey = monthKey;
+
+        state.balances[key] = Number((Number(state.balances[key] || 0) + amount).toFixed(2));
+        registerDepositForMedals(key, amount, nowIso);
+
+        state.history.unshift({
+          title: `Adicionar fundos (${COFFER_META[key].name})`,
+          date: nowObj.toLocaleString("pt-PT", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          }),
+          monthKey,
+          delta: amount,
+          coffer: key
+        });
+
+        activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+        saveState();
+        evaluateMedalRewards();
+        checkStarMilestoneCelebration(true);
+        renderAll();
+        showFeedbackBanner(`Adicionado ${fmtEUR(amount)} ao cofre ${COFFER_META[key].name}.`, "info");
+        return;
+      }
+
+      const editBtn = e.target.closest("[data-goal-edit]");
+      if (editBtn) {
+        const key = editBtn.dataset.goalEdit;
+        openGoalEditors[key] = !openGoalEditors[key];
+        renderCofferExtras();
+        return;
+      }
+
+      const saveBtn = e.target.closest("[data-goal-save]");
+      if (saveBtn) {
+        const key = saveBtn.dataset.goalSave;
+        const titleVal = document.getElementById(`goal-title-${key}`).value.trim();
+        const targetRaw = parseFloat(document.getElementById(`goal-target-${key}`).value);
+        const targetVal = Number.isFinite(targetRaw) && targetRaw > 0 ? Number(targetRaw.toFixed(2)) : 0;
+
+        state.goals[key] = { title: titleVal, target: targetVal };
+        openGoalEditors[key] = false;
+        saveState();
+        renderCofferExtras();
+      }
     });
 
     document.querySelectorAll(".type-btn").forEach((btn) => {
@@ -5967,8 +6237,6 @@
         renderAll();
       });
     });
-
-    document.getElementById("amountInput").addEventListener("input", renderPreview);
 
     document.querySelectorAll("[data-add]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -5984,372 +6252,135 @@
       renderPreview();
     });
 
+    document.getElementById("amountInput").addEventListener("input", renderPreview);
+
     document.getElementById("distributeBtn").addEventListener("click", () => {
       const rawVal = parseFloat(document.getElementById("amountInput").value);
-      if (!Number.isFinite(rawVal) || rawVal <= 0) return;
+      if (!Number.isFinite(rawVal) || rawVal <= 0) {
+        alert("Escreve um valor maior que 0 € para dividir pelos 4 cofres.");
+        return;
+      }
 
-      const pcts = state.rules[state.mode];
-      const parts = splitAmount(rawVal, pcts);
+      const amount = Number(rawVal.toFixed(2));
+      const parts = splitAmount(amount, state.rules[state.mode]);
       const nowObj = new Date();
-      const nowIso = nowObj.toISOString();
-
-      COFFER_KEYS.forEach((k) => {
-        const added = Number(parts[k] || 0);
-        if (added > 0) {
-          registerDepositForMedals(k, added, nowIso);
-        }
-        state.balances[k] = Number((state.balances[k] + added).toFixed(2));
-      });
-
-      const now = nowObj.toLocaleString("pt-PT", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
       const monthKey = getCurrentMonthKey(nowObj);
+      const nowIso = nowObj.toISOString();
       selectedMonthKey = monthKey;
 
-      const label = state.mode === "mesada" ? "Mesada dividida" : "Presente dividido";
+      COFFER_KEYS.forEach((k) => {
+        state.balances[k] = Number((state.balances[k] + parts[k]).toFixed(2));
+        if (parts[k] > 0) {
+          registerDepositForMedals(k, parts[k], nowIso);
+        }
+      });
+
+      const modeText = state.mode === "mesada" ? "Mesada" : "Presente";
       state.history.unshift({
-        title: `${label} (${fmtEUR(rawVal)})`,
-        date: now,
+        title: `${modeText} recebida (${fmtEUR(amount)})`,
+        date: nowObj.toLocaleString("pt-PT", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        }),
         monthKey,
-        delta: rawVal,
+        delta: amount,
         parts
       });
 
       document.getElementById("amountInput").value = "";
-      pendingUndoIdx = null;
-      pendingDeleteIdx = null;
       saveState();
       evaluateMedalRewards();
       checkStarMilestoneCelebration(true);
       renderAll();
-    });
-
-    document.getElementById("claimBonusBtn").addEventListener("click", () => {
-      const pts = Number(state.charityPoints || 0);
-      if (pts < POINTS_PER_BONUS) return;
-      bonusChoiceOpen = !bonusChoiceOpen;
-      renderTopRewards();
-    });
-
-    document.getElementById("bonusChoiceContainer").addEventListener("click", (e) => {
-      if (e.target.closest("#cancelBonusChoiceBtn")) {
-        bonusChoiceOpen = false;
-        renderTopRewards();
-        return;
-      }
-
-      const toyBtn = e.target.closest("[data-bonus-toy]");
-      if (!toyBtn) return;
-
-      const pts = Number(state.charityPoints || 0);
-      if (pts < POINTS_PER_BONUS) return;
-
-      const toyCoffer = toyBtn.dataset.bonusToy;
-      const split = splitFutureAndToyChoice(BONUS_AMOUNT, toyCoffer);
-      const nowObj = new Date();
-      const nowIso = nowObj.toISOString();
-
-      state.charityPoints = Number((pts - POINTS_PER_BONUS).toFixed(2));
-      state.balances.poupar = Number((state.balances.poupar + split.futureEur).toFixed(2));
-      state.balances[split.targetToy] = Number((state.balances[split.targetToy] + split.toyEur).toFixed(2));
-
-      if (!state.achievementStats) {
-        state.achievementStats = structuredClone(DEFAULT_STATE.achievementStats);
-      }
-      state.achievementStats.charityBonusCount = Number(state.achievementStats.charityBonusCount || 0) + 1;
-      state.achievementStats.charityBonusEur = Number(
-        (Number(state.achievementStats.charityBonusEur || 0) + BONUS_AMOUNT).toFixed(2)
-      );
-
-      registerDepositForMedals(split.targetToy, split.toyEur, nowIso);
-
-      const now = nowObj.toLocaleString("pt-PT", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
-      const monthKey = getCurrentMonthKey(nowObj);
-      selectedMonthKey = monthKey;
-
-      const toyLabel = split.targetToy === "sonhos" ? "Sonhos" : "Liberdade";
-      state.history.unshift({
-        title: `Bónus Solidariedade → +${fmtEUR(split.futureEur)} Futuro & +${fmtEUR(split.toyEur)} ${toyLabel}`,
-        date: now,
-        monthKey,
-        delta: BONUS_AMOUNT,
-        parts: split.parts
-      });
-
-      bonusChoiceOpen = false;
-      pendingUndoIdx = null;
-      pendingDeleteIdx = null;
-      saveState();
-      evaluateMedalRewards();
-      checkStarMilestoneCelebration(true);
-      renderAll();
-      showFeedbackBanner(
-        `Parabéns! ${fmtEUR(split.futureEur)} foram para O Meu Futuro e ${fmtEUR(split.toyEur)} para ${toyLabel}!`,
-        "charity"
-      );
-    });
-
-    document.getElementById("medalChoiceContainer").addEventListener("click", (e) => {
-      const choiceBtn = e.target.closest("[data-medal-choice-id]");
-      if (!choiceBtn) return;
-      resolvePendingMedalChoice(choiceBtn.dataset.medalChoiceId, choiceBtn.dataset.toy);
-    });
-
-    document.querySelector(".coffers-grid").addEventListener("click", (e) => {
-      const emptyToggle = e.target.closest("[data-empty-toggle]");
-      if (emptyToggle) {
-        const k = emptyToggle.dataset.emptyToggle;
-        if (activeCofferDrawer.coffer === k && activeCofferDrawer.mode === "empty") {
-          activeCofferDrawer = { coffer: null, mode: null, msg: "" };
-        } else {
-          activeCofferDrawer = { coffer: k, mode: "empty", msg: "" };
-        }
-        renderCofferDrawers();
-        return;
-      }
-
-      const addToggle = e.target.closest("[data-add-toggle]");
-      if (addToggle) {
-        const k = addToggle.dataset.addToggle;
-        if (activeCofferDrawer.coffer === k && activeCofferDrawer.mode === "add") {
-          activeCofferDrawer = { coffer: null, mode: null, msg: "" };
-        } else {
-          activeCofferDrawer = { coffer: k, mode: "add", msg: "" };
-        }
-        renderCofferDrawers();
-        return;
-      }
-
-      const cancelBtn = e.target.closest("[data-drawer-cancel]");
-      if (cancelBtn) {
-        activeCofferDrawer = { coffer: null, mode: null, msg: "" };
-        renderCofferDrawers();
-        return;
-      }
-
-      const emptyConfirm = e.target.closest("[data-empty-confirm]");
-      if (emptyConfirm) {
-        const k = emptyConfirm.dataset.emptyConfirm;
-        const currentBal = Number(state.balances[k] || 0);
-        if (currentBal <= 0) {
-          activeCofferDrawer = { coffer: null, mode: null, msg: "" };
-          renderCofferDrawers();
-          showFeedbackBanner(`O cofre ${COFFER_META[k].name} já está a 0,00 €.`, "info");
-          return;
-        }
-
-        let previousStreakStart = null;
-        let previousClaimedMedals = null;
-        if (GOAL_COFFERS.includes(k)) {
-          previousStreakStart = state.streakStart?.[k] || null;
-          previousClaimedMedals = { ...(state.claimedMedals?.[k] || { bronze: false, silver: false, gold: false }) };
-          state.streakStart[k] = null;
-          state.claimedMedals[k] = { bronze: false, silver: false, gold: false };
-        }
-
-        state.balances[k] = 0;
-
-        const nowObj = new Date();
-        const now = nowObj.toLocaleString("pt-PT", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit"
-        });
-        const monthKey = getCurrentMonthKey(nowObj);
-        selectedMonthKey = monthKey;
-
-        state.history.unshift({
-          title: `Esvaziar cofre ${COFFER_META[k].name}`,
-          date: now,
-          monthKey,
-          coffer: k,
-          delta: -currentBal,
-          previousStreakStart,
-          previousClaimedMedals
-        });
-
-        activeCofferDrawer = { coffer: null, mode: null, msg: "" };
-        pendingUndoIdx = null;
-        pendingDeleteIdx = null;
-        saveState();
-        renderAll();
-        showFeedbackBanner(`Cofre ${COFFER_META[k].name} esvaziado.`, "info");
-        return;
-      }
-
-      const addConfirm = e.target.closest("[data-add-confirm]");
-      if (addConfirm) {
-        const k = addConfirm.dataset.addConfirm;
-        const inp = document.getElementById(`add-coffer-input-${k}`);
-        const rawVal = parseFloat(inp?.value || "");
-        if (!Number.isFinite(rawVal) || rawVal <= 0) {
-          activeCofferDrawer.msg = "Indica um valor maior que 0 €.";
-          renderCofferDrawers();
-          return;
-        }
-
-        const addAmount = Number(rawVal.toFixed(2));
-        const nowObj = new Date();
-        const nowIso = nowObj.toISOString();
-
-        registerDepositForMedals(k, addAmount, nowIso);
-        state.balances[k] = Number((Number(state.balances[k] || 0) + addAmount).toFixed(2));
-
-        const now = nowObj.toLocaleString("pt-PT", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit"
-        });
-        const monthKey = getCurrentMonthKey(nowObj);
-        selectedMonthKey = monthKey;
-
-        state.history.unshift({
-          title: `Reforço direto em ${COFFER_META[k].name}`,
-          date: now,
-          monthKey,
-          coffer: k,
-          delta: addAmount
-        });
-
-        activeCofferDrawer = { coffer: null, mode: null, msg: "" };
-        pendingUndoIdx = null;
-        pendingDeleteIdx = null;
-        saveState();
-        evaluateMedalRewards();
-        checkStarMilestoneCelebration(true);
-        renderAll();
-        showFeedbackBanner(`Adicionados ${fmtEUR(addAmount)} ao cofre ${COFFER_META[k].name}.`, "info");
-        return;
-      }
-
-      const editBtn = e.target.closest("[data-goal-edit]");
-      if (editBtn) {
-        const k = editBtn.dataset.goalEdit;
-        openGoalEditors[k] = !openGoalEditors[k];
-        renderCofferExtras();
-        return;
-      }
-
-      const saveBtn = e.target.closest("[data-goal-save]");
-      if (saveBtn) {
-        const k = saveBtn.dataset.goalSave;
-        const titleVal = document.getElementById(`goal-title-${k}`).value.trim();
-        const targetRaw = parseFloat(document.getElementById(`goal-target-${k}`).value);
-        state.goals[k] = {
-          title: titleVal,
-          target: Number.isFinite(targetRaw) && targetRaw > 0 ? Number(targetRaw.toFixed(2)) : 0
-        };
-        openGoalEditors[k] = false;
-        saveState();
-        renderCofferExtras();
-      }
+      showFeedbackBanner(`${fmtEUR(amount)} divididos pelos 4 cofres com sucesso!`, "info");
     });
 
     document.getElementById("spendBtn").addEventListener("click", () => {
       const coffer = document.getElementById("spendCoffer").value;
       const rawVal = parseFloat(document.getElementById("spendAmount").value);
       const note = document.getElementById("spendNote").value.trim();
-      const status = document.getElementById("spendStatus");
+      const statusEl = document.getElementById("spendStatus");
 
       if (!Number.isFinite(rawVal) || rawVal <= 0) {
-        status.textContent = "Indica um valor maior que 0 €.";
-        return;
-      }
-      if (rawVal > state.balances[coffer]) {
-        status.textContent = "Saldo insuficiente nesse cofre.";
+        statusEl.textContent = "Indica um valor válido maior que 0 €.";
         return;
       }
 
+      const amount = Number(rawVal.toFixed(2));
+      const available = Number(state.balances[coffer] || 0);
+
+      if (amount > available) {
+        statusEl.textContent = `Saldo insuficiente no cofre ${COFFER_META[coffer].name} (${fmtEUR(available)}).`;
+        return;
+      }
+
+      const prevStreak = state.streakStart?.[coffer] || null;
+      const prevClaimed = state.claimedMedals?.[coffer] ? { ...state.claimedMedals[coffer] } : null;
+
+      state.balances[coffer] = Number((available - amount).toFixed(2));
       const nowObj = new Date();
-      let pointsEarned = 0;
-      let previousStreakStart = null;
-      let previousClaimedMedals = null;
-
-      state.balances[coffer] = Number((state.balances[coffer] - rawVal).toFixed(2));
-
-      if (GOAL_COFFERS.includes(coffer)) {
-        previousStreakStart = state.streakStart?.[coffer] || null;
-        previousClaimedMedals = { ...(state.claimedMedals?.[coffer] || { bronze: false, silver: false, gold: false }) };
-        state.streakStart[coffer] = null;
-        state.claimedMedals[coffer] = { bronze: false, silver: false, gold: false };
-      }
-
-      if (coffer === "doacao") {
-        pointsEarned = Number(rawVal.toFixed(2));
-        state.charityPoints = Number((Number(state.charityPoints || 0) + pointsEarned).toFixed(2));
-      }
-
-      const now = nowObj.toLocaleString("pt-PT", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
       const monthKey = getCurrentMonthKey(nowObj);
       selectedMonthKey = monthKey;
 
+      let pointsEarned = 0;
+      if (coffer === "doacao") {
+        pointsEarned = amount;
+        state.charityPoints = Number((Number(state.charityPoints || 0) + pointsEarned).toFixed(2));
+      }
+
+      if (GOAL_COFFERS.includes(coffer)) {
+        state.streakStart[coffer] = Number(state.balances[coffer] || 0) > 0 ? new Date().toISOString() : null;
+        state.claimedMedals[coffer] = { bronze: false, silver: false, gold: false };
+      }
+
+      const defaultTitle =
+        coffer === "doacao" ? "Ajudar / Solidariedade" : `Compra (${COFFER_META[coffer].name})`;
+
       state.history.unshift({
-        title: note ? `${COFFER_META[coffer].name}: ${note}` : `Saída de ${COFFER_META[coffer].name}`,
-        date: now,
+        title: note || defaultTitle,
+        date: nowObj.toLocaleString("pt-PT", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        }),
         monthKey,
+        delta: -amount,
         coffer,
-        delta: -rawVal,
         pointsEarned,
-        previousStreakStart,
-        previousClaimedMedals
+        previousStreakStart: prevStreak,
+        previousClaimedMedals: prevClaimed
       });
 
       document.getElementById("spendAmount").value = "";
       document.getElementById("spendNote").value = "";
-      status.textContent = "";
-      pendingUndoIdx = null;
-      pendingDeleteIdx = null;
+      statusEl.textContent = "";
       saveState();
       renderAll();
 
-      if (coffer === "doacao") {
+      if (coffer === "doacao" && pointsEarned > 0) {
         showFeedbackBanner(
-          `Solidariedade registada: +${fmtPts(pointsEarned)} pontos! (${fmtPts(state.charityPoints)} pts acumulados)`,
+          `Solidariedade registada: +${fmtPts(pointsEarned)} ponto(s) de solidariedade!`,
           "charity"
         );
       } else if (GOAL_COFFERS.includes(coffer)) {
         showFeedbackBanner(
-          `Retirada registada em ${COFFER_META[coffer].name}. A contagem das medalhas reiniciou.`,
+          `Retirada registada em ${COFFER_META[coffer].name}. Contagem de medalhas reiniciada.`,
           "info"
         );
+      } else {
+        showFeedbackBanner("Movimento registado com sucesso.", "info");
       }
-    });
-
-    document.getElementById("monthSelect").addEventListener("change", (e) => {
-      selectedMonthKey = e.target.value;
-      renderMonthlySection();
-    });
-
-    document.getElementById("chartMetricSelect").addEventListener("change", () => {
-      renderMonthlySection();
     });
 
     document.getElementById("historyList").addEventListener("click", (e) => {
       const undoBtn = e.target.closest("[data-undo-idx]");
       if (undoBtn) {
         const idx = parseInt(undoBtn.dataset.undoIdx, 10);
-        if (!Number.isInteger(idx) || idx < 0 || idx >= state.history.length) return;
         pendingDeleteIdx = null;
         pendingUndoIdx = pendingUndoIdx === idx ? null : idx;
         renderHistory();
@@ -6366,7 +6397,6 @@
       const undoConfirmBtn = e.target.closest("[data-undo-confirm]");
       if (undoConfirmBtn) {
         const idx = parseInt(undoConfirmBtn.dataset.undoConfirm, 10);
-        if (!Number.isInteger(idx) || idx < 0 || idx >= state.history.length) return;
         undoHistoryItem(idx);
         return;
       }
@@ -6374,44 +6404,42 @@
       const delBtn = e.target.closest(".btn-del-item");
       if (delBtn) {
         const idx = parseInt(delBtn.dataset.idx, 10);
-        if (!Number.isInteger(idx) || idx < 0 || idx >= state.history.length) return;
         pendingUndoIdx = null;
         pendingDeleteIdx = pendingDeleteIdx === idx ? null : idx;
         renderHistory();
         return;
       }
 
-      const delChoiceBtn = e.target.closest("[data-del-choice]");
-      if (delChoiceBtn) {
-        const choice = delChoiceBtn.dataset.delChoice;
-        const idx = parseInt(delChoiceBtn.dataset.idx, 10);
+      const choiceBtn = e.target.closest("[data-del-choice]");
+      if (choiceBtn) {
+        const choice = choiceBtn.dataset.delChoice;
+        const idx = parseInt(choiceBtn.dataset.idx, 10);
         if (choice === "cancel") {
           pendingDeleteIdx = null;
           renderHistory();
           return;
         }
-        if (!Number.isInteger(idx) || idx < 0 || idx >= state.history.length) return;
         executeDeleteHistoryItem(idx, choice);
       }
     });
 
     document.getElementById("saveRulesBtn").addEventListener("click", () => {
-      const status = document.getElementById("rulesStatus");
+      const statusEl = document.getElementById("rulesStatus");
       const nextRules = { mesada: {}, presente: {} };
 
       for (const mode of ["mesada", "presente"]) {
         let sum = 0;
         for (const k of COFFER_KEYS) {
-          const val = parseFloat(document.getElementById(`${mode}_${k}`).value);
+          const val = parseInt(document.getElementById(`${mode}_${k}`).value, 10);
           if (!Number.isFinite(val) || val < 0) {
-            status.textContent = "Verifica os valores introduzidos.";
+            statusEl.textContent = "Todas as percentagens têm de ser números iguais ou maiores que 0.";
             return;
           }
           nextRules[mode][k] = val;
           sum += val;
         }
-        if (Math.round(sum) !== 100) {
-          status.textContent = `As percentagens de ${mode === "mesada" ? "Mesada" : "Presente"} somam ${sum}%. Têm de somar 100%.`;
+        if (sum !== 100) {
+          statusEl.textContent = `Em "${mode === "mesada" ? "Mesada" : "Presente"}", a soma atual é ${sum}%. Tem de ser exatamente 100%.`;
           return;
         }
       }
@@ -6419,39 +6447,119 @@
       state.rules = nextRules;
       saveState();
       renderAll();
-      status.textContent = "Regras guardadas com sucesso!";
+      statusEl.textContent = "Regras guardadas com sucesso!";
+    });
+
+    document.getElementById("monthSelect").addEventListener("change", (e) => {
+      selectedMonthKey = e.target.value;
+      renderMonthlySection();
+    });
+
+    document.getElementById("chartMetricSelect").addEventListener("change", () => {
+      renderMonthlySection();
+    });
+
+    document.getElementById("exportDataBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `cofre-magico-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importDataBtn").addEventListener("click", () => {
+      document.getElementById("importFileInput").click();
+    });
+
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result));
+          if (!imported.balances || !imported.rules) {
+            alert("Ficheiro inválido.");
+            return;
+          }
+          const balances = { ...DEFAULT_STATE.balances, ...imported.balances };
+          state = {
+            mode: imported.mode === "presente" ? "presente" : "mesada",
+            welcomeMessage: typeof imported.welcomeMessage === "string" ? imported.welcomeMessage : "",
+            pins: {
+              parents: normalizePin(imported.pins?.parents ?? imported.pins?.settings, DEFAULT_PARENTS_PIN),
+              settings: normalizePin(imported.pins?.settings, DEFAULT_SETTINGS_PIN),
+              clearHistory: normalizePin(imported.pins?.clearHistory, DEFAULT_CLEAR_HISTORY_PIN)
+            },
+            recoveryCode: typeof imported.recoveryCode === "string" ? imported.recoveryCode.trim() : "",
+            oneTimeRecoveryUsed: Boolean(imported.oneTimeRecoveryUsed),
+            balances,
+            rules: {
+              mesada: { ...DEFAULT_STATE.rules.mesada, ...(imported.rules.mesada || {}) },
+              presente: { ...DEFAULT_STATE.rules.presente, ...(imported.rules.presente || {}) }
+            },
+            goals: {
+              sonhos: { ...DEFAULT_STATE.goals.sonhos, ...(imported.goals?.sonhos || {}) },
+              liberdade: { ...DEFAULT_STATE.goals.liberdade, ...(imported.goals?.liberdade || {}) }
+            },
+            streakStart: {
+              sonhos: normalizeStreakStart(imported.streakStart?.sonhos, balances.sonhos),
+              liberdade: normalizeStreakStart(imported.streakStart?.liberdade, balances.liberdade)
+            },
+            claimedMedals: {
+              sonhos: { ...DEFAULT_STATE.claimedMedals.sonhos, ...(imported.claimedMedals?.sonhos || {}) },
+              liberdade: { ...DEFAULT_STATE.claimedMedals.liberdade, ...(imported.claimedMedals?.liberdade || {}) }
+            },
+            achievementStats: { ...DEFAULT_STATE.achievementStats, ...(imported.achievementStats || {}) },
+            pendingMedalChoices: Array.isArray(imported.pendingMedalChoices) ? imported.pendingMedalChoices : [],
+            charityPoints: Math.max(0, Number(imported.charityPoints || 0)),
+            tasks: normalizeTasksState(imported.tasks),
+            history: Array.isArray(imported.history) ? imported.history : []
+          };
+          selectedMonthKey = "";
+          pendingUndoIdx = null;
+          pendingDeleteIdx = null;
+          bonusChoiceOpen = false;
+          activeCofferDrawer = { coffer: null, mode: null, msg: "" };
+          saveState();
+          evaluateMedalRewards();
+          evaluateTaskBonusMilestone();
+          checkStarMilestoneCelebration(false);
+          renderAll();
+          alert("Dados importados com sucesso!");
+        } catch {
+          alert("Não foi possível ler o ficheiro.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
     });
 
     document.getElementById("resetAllBtn").addEventListener("click", () => {
-      if (!confirm("Tens a certeza que queres colocar os saldos e movimentos a zero (mantendo as regras, objetivos, palavras-passe e código de recuperação)?")) return;
-      const keepRules = state.rules;
-      const keepGoals = state.goals;
-      const keepMode = state.mode;
-      const keepWelcome = state.welcomeMessage;
-      const keepPins = state.pins;
-      const keepRecoveryCode = state.recoveryCode;
-      const keepOneTimeRecoveryUsed = state.oneTimeRecoveryUsed;
-      const keepTasksConfig = {
-        goalPoints: state.tasks.goalPoints,
-        bonusAmount: state.tasks.bonusAmount,
-        questions: state.tasks.questions
+      if (!confirm("Tens a certeza que queres repor os saldos e movimentos a zero?")) return;
+      state.balances = { poupar: 0, sonhos: 0, liberdade: 0, doacao: 0 };
+      state.streakStart = { sonhos: null, liberdade: null };
+      state.claimedMedals = {
+        sonhos: { bronze: false, silver: false, gold: false },
+        liberdade: { bronze: false, silver: false, gold: false }
       };
-      state = structuredClone(DEFAULT_STATE);
-      state.rules = keepRules;
-      state.goals = keepGoals;
-      state.mode = keepMode;
-      state.welcomeMessage = keepWelcome;
-      state.pins = keepPins;
-      state.recoveryCode = keepRecoveryCode;
-      state.oneTimeRecoveryUsed = keepOneTimeRecoveryUsed;
-      state.tasks.goalPoints = keepTasksConfig.goalPoints;
-      state.tasks.bonusAmount = keepTasksConfig.bonusAmount;
-      state.tasks.questions = keepTasksConfig.questions;
+      state.achievementStats = structuredClone(DEFAULT_STATE.achievementStats);
+      state.pendingMedalChoices = [];
+      state.charityPoints = 0;
+      state.tasks.currentPoints = 0;
+      state.tasks.dailyDrafts = {};
+      state.tasks.dailySubmitted = {};
+      state.tasks.dailyValidated = {};
+      state.tasks.pendingBonusChoices = [];
+      state.tasks.history = [];
+      state.history = [];
+      selectedMonthKey = getCurrentMonthKey();
       pendingUndoIdx = null;
       pendingDeleteIdx = null;
       bonusChoiceOpen = false;
       activeCofferDrawer = { coffer: null, mode: null, msg: "" };
-      selectedMonthKey = "";
       saveState();
       renderAll();
       setActiveView("main");
